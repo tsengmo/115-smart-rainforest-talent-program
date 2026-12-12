@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D組 T4＋T2 評鑑知識庫與活動教案整合管線</title>
+<style>
+  body { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; max-width: 860px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #222; }
+  h1 { font-size: 1.4em; }
+  h2 { font-size: 1.15em; margin-top: 1.5em; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+  label { display: block; margin-top: 12px; font-weight: bold; }
+  input, select, textarea { width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px; font-size: 1em; }
+  textarea { min-height: 90px; font-family: monospace; }
+  .hint { color: #666; font-size: 0.9em; font-weight: normal; }
+  button { margin-top: 16px; padding: 10px 20px; font-size: 1em; cursor: pointer; }
+  button.primary { background: #2e7d32; color: #fff; border: none; }
+  .warn { background: #fff8e1; border: 1px solid #f0c040; padding: 10px; margin-top: 16px; }
+  .card { background: #f7f7f7; border: 1px solid #ddd; padding: 12px; margin-top: 10px; white-space: pre-wrap; word-break: break-word; }
+  .urgent { color: #c62828; font-weight: bold; }
+  pre { background: #f0f0f0; padding: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+</style>
+
+<style id="app-design-system">
+/* ---- 115 智慧雨林 · 共用設計系統（僅外觀覆寫，不動原有功能/CSS/JS） ---- */
+:root{--accent:#14532D;--accent-dark:#052E16;--accent-soft:#DCFCE7;
+--radius:14px;--shadow:0 2px 10px rgba(15,23,42,.07)}
+*{box-sizing:border-box}
+body{margin:0!important;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif!important;background:#f2f4f7!important;color:#1f2937;line-height:1.65;display:block!important;padding:0!important}
+.app-header{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 12px rgba(15,23,42,.18)}
+.app-icon{width:54px;height:54px;flex:none;border-radius:15px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.app-icon svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.app-titles{min-width:0}
+.app-name{font-size:20px;font-weight:700;line-height:1.35}
+.app-sub{font-size:13px;opacity:.92;margin-top:2px}
+.app-badge{margin-left:auto;flex:none;font-size:12px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.app-main{max-width:960px;margin:0 auto;padding:22px 16px 48px}
+.app-main .card,.app-main .panel{width:auto;max-width:100%;background:#fff;border:1px solid #e5e7eb;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:0 0 16px}
+.app-main h1{font-size:22px;line-height:1.4;margin:4px 0 12px;color:#111827}
+.app-main h2{font-size:18px;line-height:1.4;margin:20px 0 10px;padding-left:10px;border-left:4px solid var(--accent);color:#111827}
+.app-main h2:first-child{margin-top:0}
+.app-main h3{font-size:16px;margin:16px 0 8px;color:#111827}
+.app-main p{margin:0 0 12px}
+.app-main button,.app-main input[type=button],.app-main input[type=submit]{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 1px 4px rgba(15,23,42,.18);transition:background .15s,transform .1s}
+.app-main button:hover,.app-main input[type=button]:hover,.app-main input[type=submit]:hover{background:var(--accent-dark)}
+.app-main button:active{transform:scale(.98)}
+.app-main input[type=text],.app-main input[type=number],.app-main input[type=date],.app-main input[type=time],.app-main input[type=file],.app-main select,.app-main textarea{font:inherit;font-size:15px;color:#1f2937;background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:9px 12px;max-width:100%}
+.app-main textarea,.app-main select{width:100%}
+.app-main input:focus,.app-main select:focus,.app-main textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.app-main label{font-weight:600;font-size:14px;color:#374151}
+.app-main table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.app-main th{background:var(--accent-soft);color:#111827;text-align:left;padding:8px 10px;border-bottom:2px solid var(--accent)}
+.app-main td{padding:8px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.app-main pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px;overflow:auto;font-size:13px;line-height:1.55}
+.app-main code{background:#f1f5f9;border-radius:6px;padding:1px 6px;font-size:.9em}
+.app-main pre code{background:none;padding:0}
+.app-main .note,.app-main .warn,.app-main .disclaimer,.app-main .notice,.app-main .info{border-left:4px solid var(--accent);border-radius:10px}
+.app-main img,.app-main canvas{max-width:100%;height:auto}
+.app-main .container{max-width:100%}
+@media (max-width:640px){
+.app-header{padding:14px 14px;gap:10px}
+.app-icon{width:44px;height:44px;border-radius:12px}
+.app-icon svg{width:28px;height:28px}
+.app-name{font-size:17px}
+.app-sub{font-size:12px}
+.app-badge{display:none}
+.app-main{padding:16px 12px 40px}
+.app-main .card,.app-main .panel{padding:16px}
+.app-main button{width:100%;margin-bottom:8px}
+}
+</style>
+<style id="inner-icons">
+/* ---- 儀表板內部圖示（inline SVG，離線可用，僅外觀） ---- */
+.ii{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--accent-soft,#eef2ff);color:var(--accent,#334155);margin-right:9px;vertical-align:-9px}
+.ii svg{width:19px;height:19px;display:block}
+.app-main h1 .ii,.app-main h2 .ii{width:34px;height:34px;border-radius:10px;vertical-align:-10px}
+.app-main h1 .ii svg,.app-main h2 .ii svg{width:21px;height:21px}
+.app-main h3 .ii{width:28px;height:28px;vertical-align:-8px}
+.app-main button .ii{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.2);color:#fff;margin-right:7px;vertical-align:-7px}
+.app-main button .ii svg{width:16px;height:16px}
+.app-main label .ii{width:24px;height:24px;border-radius:7px;margin-right:6px;vertical-align:-7px}
+.app-main label .ii svg{width:15px;height:15px}
+.app-main .stat .ii,.app-main .count .ii{width:32px;height:32px;margin:0 0 6px}
+.app-main .info .ii,.app-main .note .ii{width:26px;height:26px;vertical-align:-8px}
+.app-main .info>div{margin:2px 0}
+.app-main .sub .ii{width:26px;height:26px}
+@media (max-width:640px){.ii{width:27px;height:27px}.app-main h1 .ii,.app-main h2 .ii{width:30px;height:30px}}
+</style>
+</head>
+<body>
+<header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="11" cy="24" r="5"/><circle cx="37" cy="11" r="5"/><circle cx="37" cy="37" r="5"/><path d="M16 24h9l7-9M16 24h9l7 9"/></svg></div><div class="app-titles"><div class="app-name">D組 T4＋T2 評鑑知識庫與活動教案整合管線</div><div class="app-sub">115 智慧雨林人才培育計畫 · D組</div></div><span class="app-badge">瀏覽器版 · 離線可用</span></header>
+<main class="app-main">
+<h1><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>D組：T4＋T2 評鑑知識庫與活動教案整合管線（瀏覽器版）</h1>
+<p>輸入團體活動資訊，自動生成分級教案草稿、評鑑指標標註（B5／B7／B2）活動紀錄草稿與評估到期提醒。邏輯與 <code>src/dGroupPipeline.js</code> 相同，瀏覽器內直接執行，不需安裝 Node.js。</p>
+<div class="warn">⚠️ 產出為 AI 草擬（DRAFT），須由社工／業務負責人審閱確認後方可實施或歸檔。活動前請確認吞嚥與輪椅煞車安全。</div>
+
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>輸入</h2>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>活動日期 <input id="date" type="date" value="2026-12-09"></label>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h13a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2z"/><path d="M4 19a2 2 0 0 1 2-2h13M9 7h6"/></svg></span>活動主題 <input id="topic" type="text" value="冬季手作芳香包與懷舊分享"></label>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>分級
+  <select id="level">
+    <option>初級</option>
+    <option selected>進階</option>
+    <option>高階</option>
+  </select>
+</label>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>參與者 <span class="hint">每行一位，格式：個案編號,參與度,備註（例：Case_A01,高,手部精細動作穩定，主動協助同儕）</span>
+  <textarea id="participants">Case_A01,高,手部精細動作穩定，主動協助同儕
+Case_B03,中,經口頭引導可完成裝袋，情緒愉悅</textarea>
+</label>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span>評估到期日 <span class="hint">每行一筆，格式：個案編號,評估類型,到期日 YYYY-MM-DD（例：Case_A01,三個月定期複評,2026-12-17）</span>
+  <textarea id="deadlines">Case_A01,三個月定期複評,2026-12-17
+Case_B03,半年照顧計畫檢討,2027-02-10</textarea>
+</label>
+<button class="primary" id="runBtn"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>執行整合管線</button>
+<button id="demoBtn" type="button"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span>載入範例資料</button>
+<button id="downloadBtn" type="button" disabled><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>下載 JSON 報告</button>
+
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></span>輸出</h2>
+<div id="output"><p class="hint">尚未執行。按下「執行整合管線」後結果會顯示於此。</p></div>
+
+</main>
+<script>
+'use strict';
+
+// ---- 核心邏輯（改寫自 src/dGroupPipeline.js，移除 Node.js 專用 API，瀏覽器可直接執行）----
+function runDGroupIntegration({ date, topic, level, participants, deadlines }) {
+  // 1. T2 分級教案與紀錄草稿
+  const lessonDraft = {
+    topic,
+    level,
+    stages: [
+      '引起動機：以懷舊音樂搭配深呼吸暖身（10分鐘）',
+      '主要活動：' + topic + '（' + level + '級分組操作，25分鐘）',
+      '綜合活動：分享作品與正向回饋（10分鐘）'
+    ],
+    safetyNote: '活動前確認吞嚥與輪椅煞車安全；須由社工／照服員審閱後實施。'
+  };
+
+  const activityRecordDraft = {
+    date,
+    topic,
+    evaluationTag: 'B5 / B7 團體活動紀錄',
+    suggestedFolder: '評鑑佐證資料/B 專業照護品質/B5_B7_團體活動',
+    summaryText: date + ' 辦理「' + topic + '」（' + level + '級），共 ' + participants.length + ' 位長輩參與。' +
+      participants.map((p) => p.caseId + '（參與度：' + p.engagement + '，' + p.note + '）').join('；')
+  };
+
+  // 2. T4 連動 B2 個案評估到期提醒與活動成效連結
+  const linkedAssessments = deadlines.map((d) => {
+    const matched = participants.find((p) => p.caseId === d.caseId);
+    const refMs = new Date(date).getTime();
+    const dueMs = new Date(d.dueDate).getTime();
+    const daysLeft = Math.ceil((dueMs - refMs) / (24 * 60 * 60 * 1000));
+
+    return {
+      caseId: d.caseId,
+      assessmentType: d.assessmentType,
+      dueDate: d.dueDate,
+      daysLeft,
+      urgency: daysLeft <= 0 ? '已逾期' : daysLeft <= 30 ? '30天內到期（剩' + daysLeft + '天）' : '正常',
+      b2EvidenceLink: matched
+        ? '可引用 ' + date + '「' + topic + '」參與表現（' + matched.engagement + '：' + matched.note + '）作為 B2 個案服務計畫佐證。'
+        : '本期尚無該活動參與紀錄，請補充其他日常觀察。'
+    };
+  });
+
+  return {
+    date,
+    reviewStatus: 'DRAFT（AI 草擬，須由社工／業務負責人審閱確認）',
+    lessonDraft,
+    activityRecordDraft,
+    linkedAssessments
+  };
+}
+
+// ---- 範例資料（內嵌自 scripts/runDemo.js 與 data/exports/2026-12-09_D組T4+T2整合報告.json）----
+const DEMO_INPUT = {
+  date: '2026-12-09',
+  topic: '冬季手作芳香包與懷舊分享',
+  level: '進階',
+  participants: [
+    { caseId: 'Case_A01', engagement: '高', note: '手部精細動作穩定，主動協助同儕' },
+    { caseId: 'Case_B03', engagement: '中', note: '經口頭引導可完成裝袋，情緒愉悅' }
+  ],
+  deadlines: [
+    { caseId: 'Case_A01', assessmentType: '三個月定期複評', dueDate: '2026-12-17' },
+    { caseId: 'Case_B03', assessmentType: '半年照顧計畫檢討', dueDate: '2027-02-10' }
+  ]
+};
+
+const DEMO_REPORT = {
+  date: '2026-12-09',
+  reviewStatus: 'DRAFT（AI 草擬，須由社工／業務負責人審閱確認）',
+  lessonDraft: {
+    topic: '冬季手作芳香包與懷舊分享',
+    level: '進階',
+    stages: [
+      '引起動機：以懷舊音樂搭配深呼吸暖身（10分鐘）',
+      '主要活動：冬季手作芳香包與懷舊分享（進階級分組操作，25分鐘）',
+      '綜合活動：分享作品與正向回饋（10分鐘）'
+    ],
+    safetyNote: '活動前確認吞嚥與輪椅煞車安全；須由社工／照服員審閱後實施。'
+  },
+  activityRecordDraft: {
+    date: '2026-12-09',
+    topic: '冬季手作芳香包與懷舊分享',
+    evaluationTag: 'B5 / B7 團體活動紀錄',
+    suggestedFolder: '評鑑佐證資料/B 專業照護品質/B5_B7_團體活動',
+    summaryText: '2026-12-09 辦理「冬季手作芳香包與懷舊分享」（進階級），共 2 位長輩參與。Case_A01（參與度：高，手部精細動作穩定，主動協助同儕）；Case_B03（參與度：中，經口頭引導可完成裝袋，情緒愉悅）'
+  },
+  linkedAssessments: [
+    { caseId: 'Case_A01', assessmentType: '三個月定期複評', dueDate: '2026-12-17', daysLeft: 8, urgency: '30天內到期（剩8天）', b2EvidenceLink: '可引用 2026-12-09「冬季手作芳香包與懷舊分享」參與表現（高：手部精細動作穩定，主動協助同儕）作為 B2 個案服務計畫佐證。' },
+    { caseId: 'Case_B03', assessmentType: '半年照顧計畫檢討', dueDate: '2027-02-10', daysLeft: 63, urgency: '正常', b2EvidenceLink: '可引用 2026-12-09「冬季手作芳香包與懷舊分享」參與表現（中：經口頭引導可完成裝袋，情緒愉悅）作為 B2 個案服務計畫佐證。' }
+  ]
+};
+
+// ---- UI 邏輯（瀏覽器專用：取代 Node.js 的 fs / path 檔案寫入）----
+let lastResult = null;
+
+function parseParticipants(text) {
+  return text.split('\n').map((l) => l.trim()).filter(Boolean).map((line) => {
+    const parts = line.split(',');
+    return { caseId: parts[0].trim(), engagement: (parts[1] || '').trim(), note: parts.slice(2).join(',').trim() };
+  });
+}
+
+function parseDeadlines(text) {
+  return text.split('\n').map((l) => l.trim()).filter(Boolean).map((line) => {
+    const parts = line.split(',');
+    return { caseId: parts[0].trim(), assessmentType: (parts[1] || '').trim(), dueDate: (parts[2] || '').trim() };
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function render(result) {
+  const out = document.getElementById('output');
+  const assessmentsHtml = result.linkedAssessments.map((a) => {
+    const cls = a.urgency === '正常' ? '' : ' class="urgent"';
+    return '<div class="card"><strong>' + escapeHtml(a.caseId) + '</strong>（' + escapeHtml(a.assessmentType) + '）<br>' +
+      '到期日：' + escapeHtml(a.dueDate) + '（剩 ' + a.daysLeft + ' 天）<br>' +
+      '狀態：<span' + cls + '>' + escapeHtml(a.urgency) + '</span><br>' +
+      escapeHtml(a.b2EvidenceLink) + '</div>';
+  }).join('');
+  out.innerHTML =
+    '<p>審閱狀態：' + escapeHtml(result.reviewStatus) + '</p>' +
+    '<h2>教案草稿（' + escapeHtml(result.lessonDraft.level) + '級）</h2>' +
+    '<div class="card">' + result.lessonDraft.stages.map(escapeHtml).join('\n') + '\n' + escapeHtml(result.lessonDraft.safetyNote) + '</div>' +
+    '<h2>活動紀錄草稿（' + escapeHtml(result.activityRecordDraft.evaluationTag) + '）</h2>' +
+    '<div class="card">' + escapeHtml(result.activityRecordDraft.summaryText) + '\n歸檔建議：' + escapeHtml(result.activityRecordDraft.suggestedFolder) + '</div>' +
+    '<h2>B2 評估到期提醒</h2>' + assessmentsHtml +
+    '<h2>JSON 報告</h2><pre>' + escapeHtml(JSON.stringify(result, null, 2)) + '</pre>';
+}
+
+document.getElementById('runBtn').addEventListener('click', () => {
+  const input = {
+    date: document.getElementById('date').value,
+    topic: document.getElementById('topic').value.trim(),
+    level: document.getElementById('level').value,
+    participants: parseParticipants(document.getElementById('participants').value),
+    deadlines: parseDeadlines(document.getElementById('deadlines').value)
+  };
+  if (!input.date || !input.topic || input.participants.length === 0) {
+    alert('請填寫活動日期、主題與至少一位參與者。');
+    return;
+  }
+  lastResult = runDGroupIntegration(input);
+  render(lastResult);
+  document.getElementById('downloadBtn').disabled = false;
+});
+
+document.getElementById('demoBtn').addEventListener('click', () => {
+  document.getElementById('date').value = DEMO_INPUT.date;
+  document.getElementById('topic').value = DEMO_INPUT.topic;
+  document.getElementById('level').value = DEMO_INPUT.level;
+  document.getElementById('participants').value = DEMO_INPUT.participants.map((p) => p.caseId + ',' + p.engagement + ',' + p.note).join('\n');
+  document.getElementById('deadlines').value = DEMO_INPUT.deadlines.map((d) => d.caseId + ',' + d.assessmentType + ',' + d.dueDate).join('\n');
+  lastResult = DEMO_REPORT;
+  render(lastResult);
+  document.getElementById('downloadBtn').disabled = false;
+});
+
+document.getElementById('downloadBtn').addEventListener('click', () => {
+  if (!lastResult) return;
+  const blob = new Blob([JSON.stringify(lastResult, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = lastResult.date + '_D組T4+T2整合報告.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>

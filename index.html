@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>115 智慧雨林工具集</title>
+<link rel="icon" type="image/png" href="assets/icons/toolkit-192.png">
+<style>
+  :root{
+    --green-900:#073b28; --green-700:#0a6b45; --green-500:#12a06c; --green-100:#e3f5ec;
+    --ink:#14231c; --muted:#5b6f66; --card:#ffffff; --line:#dce8e1; --bg:#f2f7f4;
+    --shadow:0 6px 22px rgba(7,59,40,.10); --radius:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+  header.hero{
+    background:linear-gradient(135deg,var(--green-900) 0%,var(--green-700) 55%,var(--green-500) 100%);
+    color:#fff;padding:28px 20px 22px;position:relative;overflow:hidden;
+  }
+  header.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
+  .hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+  .hero-top{display:flex;align-items:center;gap:16px}
+  .hero-top img{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.25);background:#fff}
+  .hero h1{margin:0;font-size:clamp(24px,4.5vw,36px);letter-spacing:.02em}
+  .hero p{margin:6px 0 0;color:#d8f2e4;font-size:15px;line-height:1.6;max-width:760px}
+  .hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;
+    padding:6px 14px;font-size:13.5px;display:inline-flex;align-items:center;gap:7px}
+  .stat svg{width:16px;height:16px;flex:none}
+  main{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+  .toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px}
+  .search{position:relative}
+  .search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
+  .search input{width:100%;padding:15px 18px 15px 48px;font-size:16.5px;border:2px solid var(--line);
+    border-radius:999px;background:#fff;outline:none;box-shadow:var(--shadow)}
+  .search input:focus{border-color:var(--green-500)}
+  .chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+  .chip{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+    padding:8px 18px;font-size:15px;cursor:pointer;font-family:inherit;transition:all .15s}
+  .chip:hover{border-color:var(--green-500)}
+  .chip.active{background:var(--green-700);border-color:var(--green-700);color:#fff;font-weight:700}
+  .count{color:var(--muted);font-size:14px;margin:14px 2px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px;margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+    box-shadow:var(--shadow);cursor:pointer;text-align:left;font-family:inherit;width:100%;
+    display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s}
+  .card:hover{transform:translateY(-3px);border-color:var(--green-500)}
+  .card:active{transform:translateY(0)}
+  .card-head{display:flex;align-items:center;gap:13px}
+  .card-head img{width:56px;height:56px;border-radius:14px;flex:none;background:var(--green-100)}
+  .badge{display:inline-block;background:var(--green-100);color:var(--green-700);font-weight:800;
+    font-size:13px;border-radius:8px;padding:3px 10px;letter-spacing:.04em}
+  .badge.group{background:#e8ecff;color:#3b4bb5}
+  .card h2{margin:5px 0 0;font-size:17.5px;line-height:1.4}
+  .card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65;flex:1}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:12.5px;color:var(--green-700);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:#f7fbf9}
+  .open-hint{display:flex;align-items:center;gap:6px;color:var(--green-700);font-weight:700;font-size:14.5px}
+  .open-hint svg{width:16px;height:16px}
+  .empty{display:none;text-align:center;color:var(--muted);padding:56px 16px;font-size:16px}
+  .empty svg{width:52px;height:52px;color:#b9cec2;display:block;margin:0 auto 14px}
+  footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13.5px;line-height:1.8}
+  /* viewer */
+  #viewer{display:none;flex-direction:column;height:100dvh}
+  #viewer.on{display:flex}
+  .viewer-bar{background:linear-gradient(90deg,var(--green-900),var(--green-700));color:#fff;
+    display:flex;align-items:center;gap:12px;padding:10px 14px;flex:none}
+  .viewer-bar button,.viewer-bar a{font-family:inherit}
+  #backBtn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:8px 16px;
+    font-size:15px;cursor:pointer;flex:none}
+  #backBtn:hover{background:rgba(255,255,255,.28)}
+  #backBtn svg{width:17px;height:17px}
+  #viewerTitle{font-size:16.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+  #openStandalone{color:#d8f2e4;font-size:14px;text-decoration:none;flex:none;display:inline-flex;align-items:center;gap:5px}
+  #openStandalone svg{width:15px;height:15px}
+  #frame{flex:1;width:100%;border:0;background:#fff}
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr 1fr;gap:11px}
+    .card{padding:13px;gap:8px}
+    .card-head{flex-direction:column;align-items:flex-start;gap:9px}
+    .card-head img{width:48px;height:48px}
+    .card h2{font-size:15.5px}
+    .card p{font-size:13px}
+    .hero-top img{width:52px;height:52px}
+    #openStandalone span{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="home">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <img src="assets/icons/toolkit-192.png" alt="115 智慧雨林工具集圖示"
+             onerror="this.style.display='none'">
+        <div>
+          <h1>115 智慧雨林工具集</h1>
+          <p>智慧雨林人才培育計畫的 18 個長照場域技術方案，全部收在同一個程式裡。點任一卡片即可開啟，不用再逐一找連結。</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <span class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>共 18 個項目</span>
+        <span class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>T1–T13 單一題目</span>
+        <span class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 15.2c2.6.3 4.6 2 5.3 4.8"/></svg>A–E 整合組別</span>
+        <span class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>感測題目支援 MQTT 即時資料</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="q" type="search" placeholder="搜尋題目：例如 飲水、交班、復健、T12…" autocomplete="off">
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="count" id="count"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8M8.5 11h5"/></svg>
+      找不到符合的項目，換個關鍵字或分類試試。
+    </div>
+  </main>
+
+  <footer>
+    115 智慧雨林人才培育計畫・長照場域痛點 AI 與 STEM 技術方案工具集。<br>
+    純軟體題目可離線使用；感測題目（T7–T12、B、C、E 組）的即時數據需 ESP32 連上網路並透過 MQTT 上傳，未連線時儀表板會顯示等待或模擬模式。
+  </footer>
+</div>
+
+<div id="viewer">
+  <div class="viewer-bar">
+    <button id="backBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      返回工具集
+    </button>
+    <div id="viewerTitle"></div>
+    <a id="openStandalone" href="#" target="_blank" rel="noopener">
+      <span>獨立開啟</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg>
+    </a>
+  </div>
+  <iframe id="frame" title="項目內容" allow="camera; microphone; clipboard-write"></iframe>
+</div>
+
+<script>
+var ITEMS = [
+  {slug:"t1-care-record-assistant", code:"T1", group:"topic", cats:["record"], name:"一次輸入多處輸出照顧紀錄助理", desc:"一次輸入，同時產出照顧紀錄、護理紀錄與交班草稿。", tags:["照顧紀錄","交班"]},
+  {slug:"t2-activity-lesson-generator", code:"T2", group:"topic", cats:["record","rehab"], name:"活動紀錄草擬與分級活動教案生成", desc:"草擬活動紀錄，並依長輩能力產出基礎／進階／挑戰三級教案。", tags:["活動教案","分級"]},
+  {slug:"t3-photo-screening-face-blur", code:"T3", group:"topic", cats:["record"], name:"活動照片初篩與臉部遮蔽", desc:"活動照片本機初篩與臉部遮蔽，不上雲、無人臉資料庫。", tags:["照片","隱私"]},
+  {slug:"t4-care-plan-eval-knowledge-base", code:"T4", group:"topic", cats:["record"], name:"照顧計畫草擬與評鑑指標知識庫", desc:"草擬照顧計畫，並對照評鑑指標知識庫檢核。", tags:["照顧計畫","評鑑"]},
+  {slug:"t5-sbar-handover-assistant", code:"T5", group:"topic", cats:["record"], name:"SBAR 交班摘要與家屬訊息草擬", desc:"SBAR 結構化交班摘要，順手草擬給家屬的訊息。", tags:["SBAR","交班"]},
+  {slug:"t6-multilingual-care-assistant", code:"T6", group:"topic", cats:["record"], name:"新進與外籍照服員多語照顧知識助理", desc:"中／印尼／越南多語照顧 SOP 問答，協助新進與外籍照服員。", tags:["多語","SOP"]},
+  {slug:"t7-smart-drinking-cup", code:"T7", group:"topic", cats:["sensor"], name:"智慧秤重杯墊", desc:"ESP32 + HX711 秤重杯墊，杯子變輕即為飲水，MQTT 即時上傳。", tags:["ESP32","飲水","MQTT"]},
+  {slug:"t8-one-click-event-recorder", code:"T8", group:"topic", cats:["sensor"], name:"一鍵事件紀錄器", desc:"旋鈕選事件代碼、一鍵紀錄，ESP32 + MQTT 上傳。", tags:["ESP32","事件紀錄","MQTT"]},
+  {slug:"t9-rfid-attendance-fall-alert", code:"T9", group:"topic", cats:["sensor"], name:"刷卡出勤與上下車防跌提醒", desc:"RC522 RFID 刷卡出勤，FSR 踏階墊做上下車防跌提醒。", tags:["RFID","防跌","MQTT"]},
+  {slug:"t10-posture-reminder", code:"T10", group:"topic", cats:["sensor"], name:"彎腰姿勢提醒", desc:"MPU6050 偵測彎腰角度，持續過久即震動提醒照服員。", tags:["姿勢","MPU6050","MQTT"]},
+  {slug:"t11-step-rehab-game", code:"T11", group:"topic", cats:["sensor","rehab"], name:"踏階復健遊戲", desc:"FSR 踏階復健遊戲，計數踏階與反應時間，MQTT 上傳。", tags:["復健","遊戲","MQTT"]},
+  {slug:"t12-community-elderly-non-video-activity-sensing", code:"T12", group:"topic", cats:["sensor"], name:"社區獨居長輩非影像活動感測", desc:"HC-SR501 PIR 非影像活動感測，長時間無活動即警示，含電池偵測。", tags:["PIR","獨居關懷","MQTT"]},
+  {slug:"t13-measurement-dashboard-report", code:"T13", group:"topic", cats:["record"], name:"量測完成看板與統計白話報告", desc:"量測完成看板，把統計結果翻成看得懂的白話成效報告。", tags:["量測","報告"]},
+  {slug:"group-a-care-record-handover", code:"A組", group:"group", cats:["record"], name:"T1＋T5 照顧紀錄與交班助理", desc:"照顧紀錄與 SBAR 交班整合，含伺服器、LINE／Discord 與 xlsx 匯出。", tags:["整合","交班"]},
+  {slug:"group-b-drinking-toileting-tracker", code:"B組", group:"group", cats:["sensor","record"], name:"T7＋T8 飲水與如廁一鍵紀錄", desc:"飲水量自動紀錄加上如廁一鍵事件，彙整成照顧儀表板。", tags:["整合","飲水","MQTT"]},
+  {slug:"group-c-step-rehab-report", code:"C組", group:"group", cats:["sensor","rehab"], name:"T11＋T13 踏階遊戲與成效報告", desc:"踏階復健遊戲加上四通道 HX711 復健主機與成效報告。", tags:["整合","復健","MQTT"]},
+  {slug:"group-d-eval-knowledge-lesson", code:"D組", group:"group", cats:["record","rehab"], name:"T4＋T2 評鑑知識庫與活動教案", desc:"評鑑指標知識庫串接活動教案生成，一條龍產出。", tags:["整合","評鑑","教案"]},
+  {slug:"group-e-community-activity-sensing", code:"E組", group:"group", cats:["sensor"], name:"T12 社區獨居活動感測（PIR 版）", desc:"社區獨居與偽獨居長輩關懷儀表板，PIR 非影像感測。", tags:["整合","PIR","MQTT"]}
+];
+var FILTERS = [
+  {id:"all", label:"全部 18 項"},
+  {id:"topic", label:"T1–T13 題目"},
+  {id:"group", label:"A–E 組"},
+  {id:"record", label:"照顧紀錄"},
+  {id:"sensor", label:"感測即時"},
+  {id:"rehab", label:"復健活動"}
+];
+var state = {filter:"all", q:""};
+
+var grid = document.getElementById("grid");
+var chipsEl = document.getElementById("chips");
+var countEl = document.getElementById("count");
+var emptyEl = document.getElementById("empty");
+
+function fallbackIcon(code){
+  var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='192' height='192'>"
+    + "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"
+    + "<stop offset='0' stop-color='#0a6b45'/><stop offset='1' stop-color='#12a06c'/></linearGradient></defs>"
+    + "<rect width='192' height='192' rx='40' fill='url(#g)'/>"
+    + "<text x='96' y='112' font-size='52' font-weight='800' fill='#fff' text-anchor='middle' "
+    + "font-family='sans-serif'>" + code + "</text></svg>";
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+function renderChips(){
+  chipsEl.innerHTML = "";
+  FILTERS.forEach(function(f){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (state.filter === f.id ? " active" : "");
+    b.textContent = f.label;
+    b.addEventListener("click", function(){ state.filter = f.id; renderChips(); renderGrid(); });
+    chipsEl.appendChild(b);
+  });
+}
+
+function matches(it){
+  if (state.filter === "topic" && it.group !== "topic") return false;
+  if (state.filter === "group" && it.group !== "group") return false;
+  if (["record","sensor","rehab"].indexOf(state.filter) >= 0 && it.cats.indexOf(state.filter) < 0) return false;
+  if (state.q){
+    var hay = (it.code + " " + it.name + " " + it.desc + " " + it.tags.join(" ")).toLowerCase();
+    if (hay.indexOf(state.q.toLowerCase()) < 0) return false;
+  }
+  return true;
+}
+
+function renderGrid(){
+  grid.innerHTML = "";
+  var shown = 0;
+  ITEMS.forEach(function(it){
+    if (!matches(it)) return;
+    shown++;
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "card";
+    card.setAttribute("aria-label", "開啟 " + it.code + " " + it.name);
+    var tags = it.tags.map(function(t){ return "<span class='tag'>" + t + "</span>"; }).join("");
+    card.innerHTML =
+      "<div class='card-head'>"
+      + "<img src='assets/icons/" + it.slug + ".png' alt='" + it.code + " 圖示' loading='lazy'>"
+      + "<div><span class='badge" + (it.group === "group" ? " group" : "") + "'>" + it.code + "</span>"
+      + "<h2>" + it.name + "</h2></div></div>"
+      + "<p>" + it.desc + "</p>"
+      + "<div class='tags'>" + tags + "</div>"
+      + "<span class='open-hint'>開啟項目"
+      + "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5l7 7-7 7'/></svg></span>";
+    var img = card.querySelector("img");
+    img.addEventListener("error", function(){ img.src = fallbackIcon(it.code); });
+    card.addEventListener("click", function(){ location.hash = "#/" + it.slug; });
+    grid.appendChild(card);
+  });
+  countEl.textContent = "顯示 " + shown + " / " + ITEMS.length + " 個項目";
+  emptyEl.style.display = shown === 0 ? "block" : "none";
+}
+
+document.getElementById("q").addEventListener("input", function(e){
+  state.q = e.target.value.trim();
+  renderGrid();
+});
+
+/* ---- viewer + hash routing ---- */
+var homeEl = document.getElementById("home");
+var viewerEl = document.getElementById("viewer");
+var frame = document.getElementById("frame");
+var viewerTitle = document.getElementById("viewerTitle");
+var standalone = document.getElementById("openStandalone");
+var currentSlug = null;
+
+function route(){
+  var m = location.hash.match(/^#\/(.+)$/);
+  var slug = m ? decodeURIComponent(m[1]) : null;
+  var it = null;
+  for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].slug === slug) it = ITEMS[i];
+  if (it){
+    if (currentSlug !== it.slug){
+      currentSlug = it.slug;
+      frame.src = "modules/" + it.slug + ".html";
+    }
+    viewerTitle.textContent = it.code + "・" + it.name;
+    standalone.href = "modules/" + it.slug + ".html";
+    document.title = it.code + " " + it.name + "｜115 智慧雨林工具集";
+    homeEl.style.display = "none";
+    viewerEl.classList.add("on");
+    window.scrollTo(0, 0);
+  } else {
+    currentSlug = null;
+    frame.removeAttribute("src");
+    document.title = "115 智慧雨林工具集";
+    viewerEl.classList.remove("on");
+    homeEl.style.display = "";
+  }
+}
+document.getElementById("backBtn").addEventListener("click", function(){
+  if (history.length > 1 && location.hash) history.back();
+  else location.hash = "";
+});
+window.addEventListener("hashchange", route);
+
+renderChips();
+renderGrid();
+route();
+</script>
+</body>
+</html>

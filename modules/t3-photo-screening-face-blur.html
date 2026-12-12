@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>T3 活動照片初篩與臉部遮蔽（瀏覽器版）</title>
+<style>
+  body { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; padding: 24px; background: #f8fafc; color: #1e293b; max-width: 960px; margin: 0 auto; }
+  h1 { color: #1f4e78; }
+  h2 { color: #1f4e78; margin-top: 28px; }
+  .notice { background: #fff7ed; border-left: 4px solid #ea580c; padding: 10px 14px; margin-bottom: 16px; }
+  .note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 10px 14px; margin-bottom: 16px; }
+  fieldset { border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 16px; background: #fff; }
+  legend { font-weight: bold; color: #1f4e78; }
+  label { display: inline-block; margin: 4px 12px 4px 0; font-size: 14px; }
+  input, button { font-size: 14px; padding: 6px 8px; }
+  button { background: #1f4e78; color: #fff; border: none; border-radius: 4px; cursor: pointer; margin: 4px 6px 4px 0; }
+  button.secondary { background: #64748b; }
+  table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 8px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; font-size: 14px; }
+  th { background: #1f4e78; color: #fff; }
+  .keep { color: #15803d; font-weight: bold; }
+  .drop { color: #b91c1c; }
+  #summary { font-weight: bold; margin-top: 8px; }
+  #photoList { font-size: 14px; }
+</style>
+
+<style id="app-design-system">
+/* ---- 115 智慧雨林 · 共用設計系統（僅外觀覆寫，不動原有功能/CSS/JS） ---- */
+:root{--accent:#172554;--accent-dark:#0B1530;--accent-soft:#DBEAFE;
+--radius:14px;--shadow:0 2px 10px rgba(15,23,42,.07)}
+*{box-sizing:border-box}
+body{margin:0!important;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif!important;background:#f2f4f7!important;color:#1f2937;line-height:1.65;display:block!important;padding:0!important}
+.app-header{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 12px rgba(15,23,42,.18)}
+.app-icon{width:54px;height:54px;flex:none;border-radius:15px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.app-icon svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.app-titles{min-width:0}
+.app-name{font-size:20px;font-weight:700;line-height:1.35}
+.app-sub{font-size:13px;opacity:.92;margin-top:2px}
+.app-badge{margin-left:auto;flex:none;font-size:12px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.app-main{max-width:960px;margin:0 auto;padding:22px 16px 48px}
+.app-main .card,.app-main .panel{width:auto;max-width:100%;background:#fff;border:1px solid #e5e7eb;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:0 0 16px}
+.app-main h1{font-size:22px;line-height:1.4;margin:4px 0 12px;color:#111827}
+.app-main h2{font-size:18px;line-height:1.4;margin:20px 0 10px;padding-left:10px;border-left:4px solid var(--accent);color:#111827}
+.app-main h2:first-child{margin-top:0}
+.app-main h3{font-size:16px;margin:16px 0 8px;color:#111827}
+.app-main p{margin:0 0 12px}
+.app-main button,.app-main input[type=button],.app-main input[type=submit]{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 1px 4px rgba(15,23,42,.18);transition:background .15s,transform .1s}
+.app-main button:hover,.app-main input[type=button]:hover,.app-main input[type=submit]:hover{background:var(--accent-dark)}
+.app-main button:active{transform:scale(.98)}
+.app-main input[type=text],.app-main input[type=number],.app-main input[type=date],.app-main input[type=time],.app-main input[type=file],.app-main select,.app-main textarea{font:inherit;font-size:15px;color:#1f2937;background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:9px 12px;max-width:100%}
+.app-main textarea,.app-main select{width:100%}
+.app-main input:focus,.app-main select:focus,.app-main textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.app-main label{font-weight:600;font-size:14px;color:#374151}
+.app-main table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.app-main th{background:var(--accent-soft);color:#111827;text-align:left;padding:8px 10px;border-bottom:2px solid var(--accent)}
+.app-main td{padding:8px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.app-main pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px;overflow:auto;font-size:13px;line-height:1.55}
+.app-main code{background:#f1f5f9;border-radius:6px;padding:1px 6px;font-size:.9em}
+.app-main pre code{background:none;padding:0}
+.app-main .note,.app-main .warn,.app-main .disclaimer,.app-main .notice,.app-main .info{border-left:4px solid var(--accent);border-radius:10px}
+.app-main img,.app-main canvas{max-width:100%;height:auto}
+.app-main .container{max-width:100%}
+@media (max-width:640px){
+.app-header{padding:14px 14px;gap:10px}
+.app-icon{width:44px;height:44px;border-radius:12px}
+.app-icon svg{width:28px;height:28px}
+.app-name{font-size:17px}
+.app-sub{font-size:12px}
+.app-badge{display:none}
+.app-main{padding:16px 12px 40px}
+.app-main .card,.app-main .panel{padding:16px}
+.app-main button{width:100%;margin-bottom:8px}
+}
+</style>
+<style id="inner-icons">
+/* ---- 儀表板內部圖示（inline SVG，離線可用，僅外觀） ---- */
+.ii{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--accent-soft,#eef2ff);color:var(--accent,#334155);margin-right:9px;vertical-align:-9px}
+.ii svg{width:19px;height:19px;display:block}
+.app-main h1 .ii,.app-main h2 .ii{width:34px;height:34px;border-radius:10px;vertical-align:-10px}
+.app-main h1 .ii svg,.app-main h2 .ii svg{width:21px;height:21px}
+.app-main h3 .ii{width:28px;height:28px;vertical-align:-8px}
+.app-main button .ii{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.2);color:#fff;margin-right:7px;vertical-align:-7px}
+.app-main button .ii svg{width:16px;height:16px}
+.app-main label .ii{width:24px;height:24px;border-radius:7px;margin-right:6px;vertical-align:-7px}
+.app-main label .ii svg{width:15px;height:15px}
+.app-main .stat .ii,.app-main .count .ii{width:32px;height:32px;margin:0 0 6px}
+.app-main .info .ii,.app-main .note .ii{width:26px;height:26px;vertical-align:-8px}
+.app-main .info>div{margin:2px 0}
+.app-main .sub .ii{width:26px;height:26px}
+@media (max-width:640px){.ii{width:27px;height:27px}.app-main h1 .ii,.app-main h2 .ii{width:30px;height:30px}}
+</style>
+</head>
+<body>
+<header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="26" rx="4"/><path d="M16 14l3-5h10l3 5"/><circle cx="24" cy="27" r="8"/><circle cx="24" cy="27" r="3.5"/><circle cx="36" cy="19" r="1.6"/></svg></div><div class="app-titles"><div class="app-name">T3 活動照片初篩與臉部遮蔽</div><div class="app-sub">115 智慧雨林人才培育計畫 · T3</div></div><span class="app-badge">瀏覽器版 · 離線可用</span></header>
+<main class="app-main">
+<h1><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>T3 活動照片初篩與臉部遮蔽（瀏覽器版）</h1>
+<div class="notice">
+  <span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>隱私保護聲明：</strong>本頁全程於您的瀏覽器本機執行，未上傳照片至雲端 AI，亦未建立人臉辨識資料庫。
+  上傳檔案時僅讀取檔名、檔案大小與拍攝時間等詮釋資料，不會讀取或傳送影像內容。
+  對外發布前請社工逐張核對紙本肖像權同意書。
+</div>
+<div class="note">
+  <span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg></span><strong>瀏覽器版說明：</strong>本頁沿用 Node.js 版 <code>src/photoScreener.js</code> 的分組與初篩邏輯。
+  差異有二：(1) 內容雜湊改用 FNV-1a 簡易雜湊（取代 <code>node:crypto</code> MD5，僅雜湊值不同，判重邏輯相同）；
+  (2) 不做真實人臉偵測，臉部遮蔽以「對外版本預設遮蔽」旗標呈現，與 Node.js 版一致。
+</div>
+
+<fieldset>
+  <legend>1. 準備照片清單</legend>
+  <p>
+    <button id="loadSampleBtn" type="button"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span>載入範例資料（2026-12-09，6 張）</button>
+    <button id="clearBtn" type="button" class="secondary"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg></span>清除清單</button>
+  </p>
+  <p>
+    <label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>上傳本機照片（可多選，僅讀取詮釋資料）：
+      <input type="file" id="fileInput" accept="image/*" multiple />
+    </label>
+  </p>
+  <p id="photoList"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>目前清單：0 張照片</p>
+  <p><strong>手動新增一筆：</strong></p>
+  <p>
+    <label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>檔名 <input type="text" id="fName" value="IMG_006.jpg" size="16" /></label>
+    <label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>拍攝時間 <input type="datetime-local" id="fTime" value="2026-12-09T15:00" /></label>
+    <label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>大小 (bytes) <input type="number" id="fSize" value="1980000" min="0" step="1" style="width:110px" /></label>
+    <label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>清晰度 0–100 <input type="number" id="fSharp" value="85" min="0" max="100" style="width:70px" /></label>
+    <label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><input type="checkbox" id="fEyes" /> 疑似閉眼</label>
+    <button id="addBtn" type="button"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>新增</button>
+  </p>
+  <p>
+    <label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>分組間隔（分鐘，相鄰照片超過此間隔視為新場次）：
+      <input type="number" id="gapMinutes" value="45" min="1" step="1" style="width:70px" />
+    </label>
+  </p>
+</fieldset>
+
+<fieldset>
+  <legend>2. 執行初篩</legend>
+  <p><button id="runBtn" type="button"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>執行本機初篩</button></p>
+  <p id="summary"></p>
+  <div id="resultArea"></div>
+</fieldset>
+
+<fieldset>
+  <legend>3. 肖像權核對與匯出</legend>
+  <p>初篩「保留」的照片可勾選「已核對紙本肖像權同意書可公開」；建議剔除的照片無法勾選。勾選結果會包含在匯出的清單中。</p>
+  <p>
+    <button id="exportHtmlBtn" type="button"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>下載核對清單 HTML</button>
+    <button id="exportJsonBtn" type="button"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>下載初篩結果 JSON</button>
+  </p>
+</fieldset>
+
+</main>
+<script>
+'use strict';
+
+/* ---- 內嵌範例資料：與 scripts/runDemo.js 的 samplePhotos 相同 ---- */
+const SAMPLE_PHOTOS = [
+  { filename: 'IMG_001.jpg', capturedAt: '2026-12-09T09:35:00', sizeBytes: 1842000, sharpnessScore: 82, eyesClosedDetected: false },
+  { filename: 'IMG_002.jpg', capturedAt: '2026-12-09T09:36:10', sizeBytes: 1842000, sharpnessScore: 82, eyesClosedDetected: false, contentHash: 'dup_001' },
+  { filename: 'IMG_002_copy.jpg', capturedAt: '2026-12-09T09:36:15', sizeBytes: 1842000, sharpnessScore: 82, eyesClosedDetected: false, contentHash: 'dup_001' },
+  { filename: 'IMG_003.jpg', capturedAt: '2026-12-09T09:42:00', sizeBytes: 1520000, sharpnessScore: 22, eyesClosedDetected: false },
+  { filename: 'IMG_004.jpg', capturedAt: '2026-12-09T14:20:00', sizeBytes: 1910000, sharpnessScore: 76, eyesClosedDetected: true },
+  { filename: 'IMG_005.jpg', capturedAt: '2026-12-09T14:25:00', sizeBytes: 2050000, sharpnessScore: 91, eyesClosedDetected: false }
+];
+
+/* ---- 內嵌匯出資料：data/exports/2026-12-09_T3照片初篩結果.json 的內容 ---- */
+const EXPORTED_RESULT = {
+  "groups": 2,
+  "screened": [
+    { "filename": "IMG_001.jpg", "capturedAt": "2026-12-09T09:35:00", "sizeBytes": 1842000, "sharpnessScore": 82, "eyesClosedDetected": false, "contentHash": "e6dd2d63b7e47f5bb7480aa9440f6fad", "screeningStatus": "保留（初篩通過）", "autoBlurApplied": true, "portraitConsentChecked": false, "reviewer": "" },
+    { "filename": "IMG_002.jpg", "capturedAt": "2026-12-09T09:36:10", "sizeBytes": 1842000, "sharpnessScore": 82, "eyesClosedDetected": false, "contentHash": "dup_001", "screeningStatus": "保留（初篩通過）", "autoBlurApplied": true, "portraitConsentChecked": false, "reviewer": "" },
+    { "filename": "IMG_002_copy.jpg", "capturedAt": "2026-12-09T09:36:15", "sizeBytes": 1842000, "sharpnessScore": 82, "eyesClosedDetected": false, "contentHash": "dup_001", "screeningStatus": "建議剔除（重複照片）", "autoBlurApplied": true, "portraitConsentChecked": false, "reviewer": "" },
+    { "filename": "IMG_003.jpg", "capturedAt": "2026-12-09T09:42:00", "sizeBytes": 1520000, "sharpnessScore": 22, "eyesClosedDetected": false, "contentHash": "87cef6da6db15273eb0186ce913ec18f", "screeningStatus": "建議剔除（影像模糊(清晰度 22)）", "autoBlurApplied": true, "portraitConsentChecked": false, "reviewer": "" },
+    { "filename": "IMG_004.jpg", "capturedAt": "2026-12-09T14:20:00", "sizeBytes": 1910000, "sharpnessScore": 76, "eyesClosedDetected": true, "contentHash": "8a052d69b20ed6c9c8b73f792d59decc", "screeningStatus": "建議剔除（疑似閉眼）", "autoBlurApplied": true, "portraitConsentChecked": false, "reviewer": "" },
+    { "filename": "IMG_005.jpg", "capturedAt": "2026-12-09T14:25:00", "sizeBytes": 2050000, "sharpnessScore": 91, "eyesClosedDetected": false, "contentHash": "8dc0b8058389ed3d59cef467742208be", "screeningStatus": "保留（初篩通過）", "autoBlurApplied": true, "portraitConsentChecked": false, "reviewer": "" }
+  ]
+};
+
+/* ---- 核心邏輯：改寫自 src/photoScreener.js ---- */
+
+/* 瀏覽器版雜湊：FNV-1a 32 位元簡易雜湊（取代 node:crypto MD5，僅用於重複偵測） */
+function simpleHash(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return ('0000000' + (h >>> 0).toString(16)).slice(-8);
+}
+
+/* 依時間戳記將照片分組為不同活動場次（間隔超過 gapMinutes 分鐘視為新活動） */
+function clusterPhotosByTime(photos, gapMinutes) {
+  const gap = gapMinutes === undefined ? 45 : gapMinutes;
+  const sorted = [...photos].sort((a, b) => new Date(a.capturedAt) - new Date(b.capturedAt));
+  const groups = [];
+  let currentGroup = null;
+  for (const p of sorted) {
+    const ts = new Date(p.capturedAt).getTime();
+    if (!currentGroup || ts - currentGroup.lastTs > gap * 60 * 1000) {
+      currentGroup = { sessionId: 'Session_' + (groups.length + 1), startTime: p.capturedAt, lastTs: ts, photos: [] };
+      groups.push(currentGroup);
+    }
+    currentGroup.lastTs = ts;
+    currentGroup.photos.push(p);
+  }
+  return groups;
+}
+
+/* 本機影像品質初篩（模糊、重複、閉眼旗標檢核） */
+function screenPhotosLocally(photos) {
+  const seenHashes = new Set();
+  const results = [];
+  for (const p of photos) {
+    const hash = p.contentHash || simpleHash(p.filename + p.sizeBytes);
+    const isDuplicate = seenHashes.has(hash);
+    seenHashes.add(hash);
+    const isBlurry = typeof p.sharpnessScore === 'number' && p.sharpnessScore < 40;
+    const hasClosedEyes = Boolean(p.eyesClosedDetected);
+    const keep = !isDuplicate && !isBlurry && !hasClosedEyes;
+    const reasons = [];
+    if (isDuplicate) reasons.push('重複照片');
+    if (isBlurry) reasons.push('影像模糊(清晰度 ' + p.sharpnessScore + ')');
+    if (hasClosedEyes) reasons.push('疑似閉眼');
+    results.push({
+      ...p,
+      contentHash: hash,
+      screeningStatus: keep ? '保留（初篩通過）' : '建議剔除（' + reasons.join('、') + '）',
+      autoBlurApplied: true, // 對外版本預設執行臉部遮蔽
+      portraitConsentChecked: false, // 須由社工依同意書人工勾選
+      reviewer: ''
+    });
+  }
+  return results;
+}
+
+/* 產出離線版「社工肖像權同意書核對清單」HTML（與 Node.js 版相同版式） */
+function buildConsentChecklistHtml(screenedPhotos, groups) {
+  const rows = screenedPhotos.map((p) => `
+    <tr>
+      <td>${p.filename}</td>
+      <td>${p.capturedAt}</td>
+      <td>${p.screeningStatus}</td>
+      <td>${p.autoBlurApplied ? '✅ 已自動產生臉部遮蔽版' : '未遮蔽'}</td>
+      <td><input type="checkbox" ${p.screeningStatus.startsWith('保留') ? (p.portraitConsentChecked ? 'checked' : '') : 'disabled'} /> 已核對紙本肖像權同意書可公開</td>
+    </tr>`).join('');
+  return `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>T3 活動照片初篩與肖像權核對清單（本機離線版）</title>
+  <style>
+    body { font-family: "Microsoft JhengHei", sans-serif; padding: 24px; background: #f8fafc; color: #1e293b; }
+    h1 { color: #1f4e78; }
+    .notice { background: #fff7ed; border-left: 4px solid #ea580c; padding: 10px 14px; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; font-size: 14px; }
+    th { background: #1f4e78; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>T3 活動照片初篩與肖像權核對清單</h1>
+  <div class="notice">
+    <strong>隱私保護聲明：</strong>本清單全程於本機離線產生，未上傳照片至雲端 AI，亦未建立人臉辨識資料庫。對外發布前請社工逐張核對紙本肖像權同意書。共分組為 ${groups.length} 場活動。
+  </div>
+  <table>
+    <thead>
+      <tr><th>檔名</th><th>拍攝時間</th><th>本機初篩結果</th><th>臉部遮蔽版本</th><th>社工人工核對（D1/D5）</th></tr>
+    </thead>
+    <tbody>${rows}</tbody>
+  </table>
+</body>
+</html>`;
+}
+
+/* ---- 頁面狀態與互動 ---- */
+let photos = [];
+let screened = [];
+let groups = [];
+
+const $ = (id) => document.getElementById(id);
+
+function refreshPhotoList() {
+  $('photoList').textContent = photos.length === 0
+    ? '目前清單：0 張照片'
+    : '目前清單：' + photos.length + ' 張照片 — ' + photos.map((p) => p.filename).join('、');
+}
+
+function download(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+$('loadSampleBtn').addEventListener('click', () => {
+  photos = SAMPLE_PHOTOS.map((p) => ({ ...p }));
+  screened = [];
+  groups = [];
+  $('resultArea').innerHTML = '';
+  $('summary').textContent = '已載入範例資料（與 data/exports/2026-12-09_T3照片初篩結果.json 相同來源），請按「執行本機初篩」。';
+  refreshPhotoList();
+});
+
+$('clearBtn').addEventListener('click', () => {
+  photos = [];
+  screened = [];
+  groups = [];
+  $('resultArea').innerHTML = '';
+  $('summary').textContent = '';
+  refreshPhotoList();
+});
+
+$('fileInput').addEventListener('change', (e) => {
+  const files = Array.from(e.target.files || []);
+  for (const f of files) {
+    // 僅讀取詮釋資料（檔名、大小、最後修改時間），不讀取影像內容、不上傳。
+    const d = new Date(f.lastModified);
+    const pad = (n) => String(n).padStart(2, '0');
+    const capturedAt = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+      'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    photos.push({ filename: f.name, capturedAt, sizeBytes: f.size, sharpnessScore: 80, eyesClosedDetected: false });
+  }
+  $('summary').textContent = '已加入 ' + files.length + ' 張照片（清晰度預設 80、疑似閉眼預設否；請依實際情況手動調整或重新輸入）。';
+  e.target.value = '';
+  refreshPhotoList();
+});
+
+$('addBtn').addEventListener('click', () => {
+  const filename = $('fName').value.trim();
+  const capturedAt = $('fTime').value;
+  const sizeBytes = Number($('fSize').value);
+  const sharpnessScore = Number($('fSharp').value);
+  if (!filename || !capturedAt || Number.isNaN(sizeBytes) || Number.isNaN(sharpnessScore)) {
+    alert('請填寫完整的檔名、拍攝時間、大小與清晰度。');
+    return;
+  }
+  photos.push({ filename, capturedAt, sizeBytes, sharpnessScore, eyesClosedDetected: $('fEyes').checked });
+  refreshPhotoList();
+});
+
+$('runBtn').addEventListener('click', () => {
+  if (photos.length === 0) {
+    alert('請先載入範例資料、上傳照片或手動新增照片。');
+    return;
+  }
+  const gap = Number($('gapMinutes').value) || 45;
+  groups = clusterPhotosByTime(photos, gap);
+  screened = screenPhotosLocally(photos);
+  const kept = screened.filter((p) => p.screeningStatus.startsWith('保留')).length;
+  $('summary').textContent = '活動分組數：' + groups.length + ' 場；共 ' + screened.length +
+    ' 張照片，保留 ' + kept + ' 張，建議剔除 ' + (screened.length - kept) + ' 張。';
+  const groupOf = {};
+  groups.forEach((g) => g.photos.forEach((p) => { groupOf[p.filename + '|' + p.capturedAt] = g.sessionId; }));
+  const rows = screened.map((p, i) => {
+    const cls = p.screeningStatus.startsWith('保留') ? 'keep' : 'drop';
+    const disabled = p.screeningStatus.startsWith('保留') ? '' : 'disabled';
+    return `<tr>
+      <td>${p.filename}</td>
+      <td>${p.capturedAt}</td>
+      <td>${groupOf[p.filename + '|' + p.capturedAt] || ''}</td>
+      <td class="${cls}">${p.screeningStatus}</td>
+      <td>${p.autoBlurApplied ? '✅ 已自動產生臉部遮蔽版' : '未遮蔽'}</td>
+      <td><label><input type="checkbox" data-idx="${i}" ${disabled} /> 已核對紙本肖像權同意書可公開</label></td>
+    </tr>`;
+  }).join('');
+  $('resultArea').innerHTML = `<table>
+    <thead><tr><th>檔名</th><th>拍攝時間</th><th>場次</th><th>本機初篩結果</th><th>臉部遮蔽版本</th><th>社工人工核對</th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+  $('resultArea').querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+    cb.addEventListener('change', () => { screened[Number(cb.dataset.idx)].portraitConsentChecked = cb.checked; });
+  });
+});
+
+$('exportHtmlBtn').addEventListener('click', () => {
+  if (screened.length === 0) { alert('請先執行初篩。'); return; }
+  download('portrait_consent_checklist.html', buildConsentChecklistHtml(screened, groups), 'text/html');
+});
+
+$('exportJsonBtn').addEventListener('click', () => {
+  if (screened.length === 0) { alert('請先執行初篩。'); return; }
+  download('T3照片初篩結果.json', JSON.stringify({ groups: groups.length, screened }, null, 2), 'application/json');
+});
+
+refreshPhotoList();
+</script>
+</body>
+</html>

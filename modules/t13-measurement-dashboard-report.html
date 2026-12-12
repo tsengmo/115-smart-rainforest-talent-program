@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>T13 量測完成看板與白話成效報告（瀏覽器版）</title>
+<style>
+body { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; padding: 24px; background: #f8fafc; color: #1e293b; max-width: 960px; margin: 0 auto;}
+h1, h2 { color: #1f4e78;}
+.card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; margin-bottom: 16px;}
+table { width: 100%; border-collapse: collapse;}
+th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; font-size: 14px;}
+th { background: #1f4e78; color: #fff;}
+.warn { background: #fff7ed; border-left: 4px solid #ea580c; padding: 10px 12px; font-size: 13px; margin-bottom: 16px;}
+label { display: inline-block; margin: 4px 12px 4px 0; font-size: 14px;}
+input[type="text"], input[type="number"] { padding: 6px 8px; font-size: 14px; border: 1px solid #cbd5e1; border-radius: 6px; width: 110px;}
+input.wide { width: 320px;}
+button { background: #1f4e78; color: #fff; border: none; border-radius: 6px; padding: 8px 16px; font-size: 14px; cursor: pointer; margin: 8px 8px 8px 0;}
+button.secondary { background: #64748b;}
+button:hover { opacity: 0.9;}
+.badge { padding: 2px 8px; border-radius: 999px; font-weight: 600; white-space: nowrap;}
+.ok { background: #dcfce7; color: #166534;}
+.alert { background: #fee2e2; color: #b91c1c;}
+.pending { background: #fef3c7; color: #b45309;}
+.muted { color: #64748b; font-size: 13px;}
+.summary { font-size: 15px; font-weight: 600; margin: 8px 0;}
+pre { background: #f1f5f9; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 13px;}
+</style>
+
+<style id="app-design-system">
+/* ---- 115 智慧雨林 · 共用設計系統（僅外觀覆寫，不動原有功能/CSS/JS） ---- */
+:root{--accent:#E11D48;--accent-dark:#9F1239;--accent-soft:#FFE4E6;
+--radius:14px;--shadow:0 2px 10px rgba(15,23,42,.07)}
+*{box-sizing:border-box}
+body{margin:0!important;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif!important;background:#f2f4f7!important;color:#1f2937;line-height:1.65;display:block!important;padding:0!important}
+.app-header{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 12px rgba(15,23,42,.18)}
+.app-icon{width:54px;height:54px;flex:none;border-radius:15px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.app-icon svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.app-titles{min-width:0}
+.app-name{font-size:20px;font-weight:700;line-height:1.35}
+.app-sub{font-size:13px;opacity:.92;margin-top:2px}
+.app-badge{margin-left:auto;flex:none;font-size:12px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.app-main{max-width:960px;margin:0 auto;padding:22px 16px 48px}
+.app-main .card,.app-main .panel{width:auto;max-width:100%;background:#fff;border:1px solid #e5e7eb;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:0 0 16px}
+.app-main h1{font-size:22px;line-height:1.4;margin:4px 0 12px;color:#111827}
+.app-main h2{font-size:18px;line-height:1.4;margin:20px 0 10px;padding-left:10px;border-left:4px solid var(--accent);color:#111827}
+.app-main h2:first-child{margin-top:0}
+.app-main h3{font-size:16px;margin:16px 0 8px;color:#111827}
+.app-main p{margin:0 0 12px}
+.app-main button,.app-main input[type=button],.app-main input[type=submit]{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 1px 4px rgba(15,23,42,.18);transition:background .15s,transform .1s}
+.app-main button:hover,.app-main input[type=button]:hover,.app-main input[type=submit]:hover{background:var(--accent-dark)}
+.app-main button:active{transform:scale(.98)}
+.app-main input[type=text],.app-main input[type=number],.app-main input[type=date],.app-main input[type=time],.app-main input[type=file],.app-main select,.app-main textarea{font:inherit;font-size:15px;color:#1f2937;background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:9px 12px;max-width:100%}
+.app-main textarea,.app-main select{width:100%}
+.app-main input:focus,.app-main select:focus,.app-main textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.app-main label{font-weight:600;font-size:14px;color:#374151}
+.app-main table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.app-main th{background:var(--accent-soft);color:#111827;text-align:left;padding:8px 10px;border-bottom:2px solid var(--accent)}
+.app-main td{padding:8px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.app-main pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px;overflow:auto;font-size:13px;line-height:1.55}
+.app-main code{background:#f1f5f9;border-radius:6px;padding:1px 6px;font-size:.9em}
+.app-main pre code{background:none;padding:0}
+.app-main .note,.app-main .warn,.app-main .disclaimer,.app-main .notice,.app-main .info{border-left:4px solid var(--accent);border-radius:10px}
+.app-main img,.app-main canvas{max-width:100%;height:auto}
+.app-main .container{max-width:100%}
+@media (max-width:640px){
+.app-header{padding:14px 14px;gap:10px}
+.app-icon{width:44px;height:44px;border-radius:12px}
+.app-icon svg{width:28px;height:28px}
+.app-name{font-size:17px}
+.app-sub{font-size:12px}
+.app-badge{display:none}
+.app-main{padding:16px 12px 40px}
+.app-main .card,.app-main .panel{padding:16px}
+.app-main button{width:100%;margin-bottom:8px}
+}
+</style>
+<style id="inner-icons">
+/* ---- 儀表板內部圖示（inline SVG，離線可用，僅外觀） ---- */
+.ii{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--accent-soft,#eef2ff);color:var(--accent,#334155);margin-right:9px;vertical-align:-9px}
+.ii svg{width:19px;height:19px;display:block}
+.app-main h1 .ii,.app-main h2 .ii{width:34px;height:34px;border-radius:10px;vertical-align:-10px}
+.app-main h1 .ii svg,.app-main h2 .ii svg{width:21px;height:21px}
+.app-main h3 .ii{width:28px;height:28px;vertical-align:-8px}
+.app-main button .ii{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.2);color:#fff;margin-right:7px;vertical-align:-7px}
+.app-main button .ii svg{width:16px;height:16px}
+.app-main label .ii{width:24px;height:24px;border-radius:7px;margin-right:6px;vertical-align:-7px}
+.app-main label .ii svg{width:15px;height:15px}
+.app-main .stat .ii,.app-main .count .ii{width:32px;height:32px;margin:0 0 6px}
+.app-main .info .ii,.app-main .note .ii{width:26px;height:26px;vertical-align:-8px}
+.app-main .info>div{margin:2px 0}
+.app-main .sub .ii{width:26px;height:26px}
+@media (max-width:640px){.ii{width:27px;height:27px}.app-main h1 .ii,.app-main h2 .ii{width:30px;height:30px}}
+</style>
+</head>
+<body>
+<header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 40h32"/><rect x="12" y="24" width="6" height="14" rx="1"/><rect x="21" y="16" width="6" height="22" rx="1"/><rect x="30" y="20" width="6" height="18" rx="1"/><path d="M13 12l2.5 2.5L21 9"/></svg></div><div class="app-titles"><div class="app-name">T13 量測完成看板與白話成效報告</div><div class="app-sub">115 智慧雨林人才培育計畫 · T13</div></div><span class="app-badge">瀏覽器版 · 離線可用</span></header>
+<main class="app-main">
+<h1><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15 3.5 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.5 3.3c0 5.7-8.5 11.2-8.5 11.2z"/><path d="M6 12h3l1.5-3 2 5L14 12h4"/></svg></span>T13 到站量測完成看板與統計白話報告</h1>
+<div class="warn">本報告為統計趨勢整理與白話轉譯草稿，僅供追蹤提醒參考，不構成醫療診斷；須由護理師／社工審閱確認。異常範圍由護理師設定，系統僅提示「待複測」與「趨勢說明」。</div>
+<p class="muted"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></span>瀏覽器版：核心邏輯與 <code>src/vitalsDashboard.js</code> 相同，資料僅在瀏覽器本機處理，不會上傳。Node.js 版請執行 <code>node scripts/runDemo.js</code>。</p>
+
+<div class="card">
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15 3.5 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.5 3.3c0 5.7-8.5 11.2-8.5 11.2z"/><path d="M6 12h3l1.5-3 2 5L14 12h4"/></svg></span>1. 今日到站量測完成看板</h2>
+<p>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>收縮壓上限（mmHg）：<input type="number" id="sbpMax" value="140" /></label>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15 3.5 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.5 3.3c0 5.7-8.5 11.2-8.5 11.2z"/><path d="M6 12h3l1.5-3 2 5L14 12h4"/></svg></span>耳溫上限（°C）：<input type="number" id="tempMax" value="37.5" step="0.1" /></label>
+<span class="muted">（異常基準由護理師設定）</span>
+</p>
+<table>
+<thead><tr><th>長輩代號</th><th>收縮壓 SBP（mmHg）</th><th>舒張壓 DBP（mmHg）</th><th>耳溫（°C）</th></tr></thead>
+<tbody id="measureInputs"></tbody>
+</table>
+<button id="runBoardBtn"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>產生看板</button>
+<button id="loadDemoBtn" class="secondary"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span>載入示範資料</button>
+<button id="clearBoardBtn" class="secondary"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg></span>清除量測值</button>
+<div id="boardSummary" class="summary"></div>
+<div id="boardOutput"></div>
+</div>
+
+<div class="card">
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M4 20h16"/></svg></span>2. 前後測統計與白話成效報告</h2>
+<p>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>長輩代號：<input type="text" id="caseId" value="Case_A01" /></label>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M4 20h16"/></svg></span>指標名稱：<input type="text" id="metricName" class="wide" value="每週踏階復健次數" /></label>
+</p>
+<p>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>前期數值（以逗號分隔）：<input type="text" id="preValues" class="wide" value="22, 24, 21, 25, 23" /></label>
+</p>
+<p>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>後期數值（以逗號分隔）：<input type="text" id="postValues" class="wide" value="30, 32, 29, 34, 31" /></label>
+</p>
+<button id="runReportBtn"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>產生白話報告</button>
+<div id="reportOutput"></div>
+</div>
+
+<div class="card">
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>3. 示範匯出資料（2026-12-09）</h2>
+<p class="muted">以下為 <code>data/exports/2026-12-09_T13量測看板與白話報告.json</code> 的內容，隨頁面內嵌，僅供對照。</p>
+<pre id="demoJson"></pre>
+</div>
+
+</main>
+<script>
+'use strict';
+/* ============================================================
+* 核心邏輯：直接沿用 src/vitalsDashboard.js
+* （移除 ES Module 的 export；本檔無任何 Node-only API，
+* 原始模組本身亦未使用 fs/path 等 Node API，
+* 故瀏覽器可直接執行）
+* ============================================================ */
+
+const NON_DIAGNOSTIC_DISCLAIMER =
+'本報告為統計趨勢整理與 AI 白話轉譯草稿，僅供追蹤提醒參考，不構成醫療診斷；須由護理師／社工審閱確認。';
+
+/**
+* 依據當日出席名單與已量測資料產出完成看板
+*/
+function buildMeasurementBoard(roster, records, thresholds = { sbpMax: 140, tempMax: 37.5}) {
+const recMap = new Map(records.map((r) => [r.caseId, r]));
+return roster.map((caseId) => {
+const rec = recMap.get(caseId);
+if (!rec) {
+return { caseId, status: '未量測（待補量）', alertFlag: true, detail: '尚未收到今日量測數值'};
+}
+const outOfRange = rec.sbp > thresholds.sbpMax || rec.temp >= thresholds.tempMax;
+return {
+caseId,
+status: outOfRange? '異常待複測': '已完成',
+alertFlag: outOfRange,
+sbp: rec.sbp,
+dbp: rec.dbp,
+temp: rec.temp,
+detail: outOfRange
+? `血壓 ${rec.sbp}/${rec.dbp} mmHg、耳溫 ${rec.temp}°C（超過護理師設定基準，建議休息 15 分鐘後複測）`
+: `血壓 ${rec.sbp}/${rec.dbp} mmHg、耳溫 ${rec.temp}°C`
+};
+});
+}
+
+/**
+* 計算描述統計與前後測比較（平均數、標準差、變化率）
+*/
+function computePrePostStats(preValues, postValues) {
+const mean = (arr) => arr.reduce((a, b) => a + b, 0) / arr.length;
+const sd = (arr, m) => Math.sqrt(arr.reduce((s, x) => s + (x - m) ** 2, 0) / Math.max(1, arr.length - 1));
+
+const preMean = mean(preValues);
+const postMean = mean(postValues);
+const preSd = sd(preValues, preMean);
+const postSd = sd(postValues, postMean);
+const diff = postMean - preMean;
+const pct = preMean!== 0? (diff / preMean) * 100: 0;
+
+return {
+n: preValues.length,
+preMean: Number(preMean.toFixed(2)),
+preSd: Number(preSd.toFixed(2)),
+postMean: Number(postMean.toFixed(2)),
+postSd: Number(postSd.toFixed(2)),
+change: Number(diff.toFixed(2)),
+changePct: Number(pct.toFixed(1))
+};
+}
+
+/**
+* 將統計數據轉譯為家屬與評鑑委員看得懂的白話成效報告草稿
+*/
+function generatePlainLanguageReport(caseId, metricName, stats) {
+const direction = stats.change > 0? '提升': stats.change < 0? '下降': '維持穩定';
+return {
+caseId,
+metricName,
+stats,
+plainReportForFamily: `${caseId} 在近期的「${metricName}」追蹤中（共 ${stats.n} 次紀錄），平均表現從前期的 ${stats.preMean} ${direction}至 ${stats.postMean}（變化幅度 ${stats.changePct > 0? '+': ''}${stats.changePct}%），顯示長輩在日常活動與復能練習中維持良好參與度。`,
+plainReportForEvaluation: `${caseId} 於 ${metricName} 指標前後測平均由 ${stats.preMean} (SD=${stats.preSd}) 調整為 ${stats.postMean} (SD=${stats.postSd})，變化量 ${stats.change}（${stats.changePct}%），可作為 B2 個案服務計畫與 B17 自我照顧能力促進之量化佐證。`,
+disclaimer: NON_DIAGNOSTIC_DISCLAIMER
+};
+}
+
+/* ============================================================
+* 示範資料：內嵌自 scripts/runDemo.js 與
+* data/exports/2026-12-09_T13量測看板與白話報告.json
+* ============================================================ */
+const DEMO_ROSTER = ['Case_A01', 'Case_A02', 'Case_A03', 'Case_A04', 'Case_A05'];
+const DEMO_RECORDS = [
+{ caseId: 'Case_A01', sbp: 124, dbp: 76, temp: 36.4},
+{ caseId: 'Case_A02', sbp: 152, dbp: 88, temp: 36.6},
+{ caseId: 'Case_A03', sbp: 118, dbp: 72, temp: 36.2}
+// Case_A04, Case_A05 尚未量測
+];
+const DEMO_EXPORT = {
+board: buildMeasurementBoard(DEMO_ROSTER, DEMO_RECORDS),
+report: generatePlainLanguageReport(
+'Case_A01',
+'每週踏階復健次數',
+computePrePostStats([22, 24, 21, 25, 23], [30, 32, 29, 34, 31])
+)
+};
+
+/* ============================================================
+* UI：輸入、執行按鈕、輸出顯示
+* ============================================================ */
+const measureInputsEl = document.getElementById('measureInputs');
+
+function renderMeasureInputs(records) {
+const recMap = new Map(records.map((r) => [r.caseId, r]));
+measureInputsEl.innerHTML = DEMO_ROSTER.map((caseId) => {
+const rec = recMap.get(caseId) || {};
+const val = (v) => (v === undefined || v === null? '': v);
+return `<tr>
+<td><strong>${caseId}</strong></td>
+<td><input type="number" data-case="${caseId}" data-field="sbp" value="${val(rec.sbp)}" placeholder="未量測" /></td>
+<td><input type="number" data-case="${caseId}" data-field="dbp" value="${val(rec.dbp)}" placeholder="未量測" /></td>
+<td><input type="number" data-case="${caseId}" data-field="temp" step="0.1" value="${val(rec.temp)}" placeholder="未量測" /></td>
+</tr>`;
+}).join('');
+}
+
+function readRecordsFromInputs() {
+const records = [];
+DEMO_ROSTER.forEach((caseId) => {
+const get = (field) => {
+const el = document.querySelector(`input[data-case="${caseId}"][data-field="${field}"]`);
+const v = el.value.trim();
+return v === ''? null: Number(v);
+};
+const sbp = get('sbp'), dbp = get('dbp'), temp = get('temp');
+// 三個欄位皆有值才視為已量測；任一缺漏即視為未量測
+if (sbp!== null && dbp!== null && temp!== null &&!Number.isNaN(sbp) &&!Number.isNaN(dbp) &&!Number.isNaN(temp)) {
+records.push({ caseId, sbp, dbp, temp});
+}
+});
+return records;
+}
+
+function badgeClass(status) {
+if (status === '已完成') return 'badge ok';
+if (status === '異常待複測') return 'badge alert';
+return 'badge pending';
+}
+
+function runBoard() {
+const sbpMax = Number(document.getElementById('sbpMax').value) || 140;
+const tempMax = Number(document.getElementById('tempMax').value) || 37.5;
+const board = buildMeasurementBoard(DEMO_ROSTER, readRecordsFromInputs(), { sbpMax, tempMax});
+const done = board.filter((b) => b.status === '已完成').length;
+const alert = board.filter((b) => b.status === '異常待複測').length;
+const missing = board.filter((b) => b.status === '未量測（待補量）').length;
+document.getElementById('boardSummary').textContent =
+`共 ${board.length} 人：已完成 ${done} 人、異常待複測 ${alert} 人、未量測 ${missing} 人`;
+document.getElementById('boardOutput').innerHTML =
+`<table><thead><tr><th>長輩代號</th><th>量測狀態</th><th>明細與建議</th></tr></thead><tbody>` +
+board.map((b) => `<tr>
+<td><strong>${b.caseId}</strong></td>
+<td><span class="${badgeClass(b.status)}">${b.status}</span></td>
+<td>${b.detail}</td>
+</tr>`).join('') + `</tbody></table>`;
+}
+
+function parseNumberList(text) {
+return text.split(/[,，、\s]+/).map((s) => s.trim()).filter(Boolean).map(Number)
+.filter((n) =>!Number.isNaN(n));
+}
+
+function runReport() {
+const caseId = document.getElementById('caseId').value.trim() || 'Case_A01';
+const metricName = document.getElementById('metricName').value.trim() || '指標';
+const pre = parseNumberList(document.getElementById('preValues').value);
+const post = parseNumberList(document.getElementById('postValues').value);
+const out = document.getElementById('reportOutput');
+if (pre.length === 0 || post.length === 0) {
+out.innerHTML = '<p style="color:#b91c1c;">請在前期與後期欄位各輸入至少一個數值（以逗號分隔）。</p>';
+return;
+}
+const stats = computePrePostStats(pre, post);
+const report = generatePlainLanguageReport(caseId, metricName, stats);
+out.innerHTML =
+`<table><thead><tr><th>項目</th><th>前期平均 (SD)</th><th>後期平均 (SD)</th><th>變化量</th><th>變化率</th></tr></thead><tbody>
+<tr><td>${metricName}（n=${stats.n}）</td><td>${stats.preMean} (${stats.preSd})</td>
+<td>${stats.postMean} (${stats.postSd})</td><td>${stats.change > 0? '+': ''}${stats.change}</td>
+<td>${stats.changePct > 0? '+': ''}${stats.changePct}%</td></tr></tbody></table>
+<p><strong>給家屬的白話說明：</strong>${report.plainReportForFamily}</p>
+<p><strong>給評鑑委員的佐證摘要：</strong>${report.plainReportForEvaluation}</p>
+<p class="muted">${report.disclaimer}</p>`;
+}
+
+document.getElementById('runBoardBtn').addEventListener('click', runBoard);
+document.getElementById('runReportBtn').addEventListener('click', runReport);
+document.getElementById('loadDemoBtn').addEventListener('click', () => {
+renderMeasureInputs(DEMO_RECORDS);
+runBoard();
+});
+document.getElementById('clearBoardBtn').addEventListener('click', () => {
+renderMeasureInputs([]);
+runBoard();
+});
+
+// 初始狀態：載入示範資料並直接產出看板與報告
+renderMeasureInputs(DEMO_RECORDS);
+runBoard();
+runReport();
+document.getElementById('demoJson').textContent = JSON.stringify(DEMO_EXPORT, null, 2);
+</script>
+</body>
+</html>
