@@ -155,7 +155,7 @@ footer{font-size:clamp(14px,1vw + 10.5px,15.5px);padding:0 clamp(14px,3vw,28px) 
     <div class="toolbar">
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="q" type="search" placeholder="搜尋題目：例如 飲水、交班、復健、T12…" autocomplete="off">
+        <input id="q" type="search" placeholder="搜尋題目：飲水、交班、T12…" autocomplete="off">
       </div>
       <div class="chips" id="chips"></div>
       <p class="count" id="count"></p>
@@ -316,10 +316,10 @@ function route(){
   if (it){
     if (currentSlug !== it.slug){
       currentSlug = it.slug;
-      loadFrame("modules/" + it.slug + ".html?v=20261212-4");
+      loadFrame("modules/" + it.slug + ".html?v=20261212-5");
     }
     viewerTitle.textContent = it.code + "・" + it.name;
-    standalone.href = "modules/" + it.slug + ".html?v=20261212-4";
+    standalone.href = "modules/" + it.slug + ".html?v=20261212-5";
     document.title = it.code + " " + it.name + "｜115 智慧雨林工具集";
     homeEl.style.display = "none";
     viewerEl.classList.add("on");
