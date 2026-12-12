@@ -29,13 +29,81 @@
   .tag { display: inline-block; background: #dbeafe; color: #1e40af; border-radius: 4px; padding: 0 6px; margin: 2px; font-size: 0.85rem; }
   .muted { color: #64748b; font-size: 0.9rem; }
 </style>
+
+<style id="app-design-system">
+/* ---- 115 智慧雨林 · 共用設計系統（僅外觀覆寫，不動原有功能/CSS/JS） ---- */
+:root{--accent:#16A34A;--accent-dark:#166534;--accent-soft:#DCFCE7;
+--radius:14px;--shadow:0 2px 10px rgba(15,23,42,.07)}
+*{box-sizing:border-box}
+body{margin:0!important;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif!important;background:#f2f4f7!important;color:#1f2937;line-height:1.65;display:block!important;padding:0!important}
+.app-header{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 12px rgba(15,23,42,.18)}
+.app-icon{width:54px;height:54px;flex:none;border-radius:15px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.app-icon svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.app-titles{min-width:0}
+.app-name{font-size:20px;font-weight:700;line-height:1.35}
+.app-sub{font-size:13px;opacity:.92;margin-top:2px}
+.app-badge{margin-left:auto;flex:none;font-size:12px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.app-main{max-width:960px;margin:0 auto;padding:22px 16px 48px}
+.app-main .card,.app-main .panel{width:auto;max-width:100%;background:#fff;border:1px solid #e5e7eb;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:0 0 16px}
+.app-main h1{font-size:22px;line-height:1.4;margin:4px 0 12px;color:#111827}
+.app-main h2{font-size:18px;line-height:1.4;margin:20px 0 10px;padding-left:10px;border-left:4px solid var(--accent);color:#111827}
+.app-main h2:first-child{margin-top:0}
+.app-main h3{font-size:16px;margin:16px 0 8px;color:#111827}
+.app-main p{margin:0 0 12px}
+.app-main button,.app-main input[type=button],.app-main input[type=submit]{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 1px 4px rgba(15,23,42,.18);transition:background .15s,transform .1s}
+.app-main button:hover,.app-main input[type=button]:hover,.app-main input[type=submit]:hover{background:var(--accent-dark)}
+.app-main button:active{transform:scale(.98)}
+.app-main input[type=text],.app-main input[type=number],.app-main input[type=date],.app-main input[type=time],.app-main input[type=file],.app-main select,.app-main textarea{font:inherit;font-size:15px;color:#1f2937;background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:9px 12px;max-width:100%}
+.app-main textarea,.app-main select{width:100%}
+.app-main input:focus,.app-main select:focus,.app-main textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.app-main label{font-weight:600;font-size:14px;color:#374151}
+.app-main table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.app-main th{background:var(--accent-soft);color:#111827;text-align:left;padding:8px 10px;border-bottom:2px solid var(--accent)}
+.app-main td{padding:8px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.app-main pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px;overflow:auto;font-size:13px;line-height:1.55}
+.app-main code{background:#f1f5f9;border-radius:6px;padding:1px 6px;font-size:.9em}
+.app-main pre code{background:none;padding:0}
+.app-main .note,.app-main .warn,.app-main .disclaimer,.app-main .notice,.app-main .info{border-left:4px solid var(--accent);border-radius:10px}
+.app-main img,.app-main canvas{max-width:100%;height:auto}
+.app-main .container{max-width:100%}
+@media (max-width:640px){
+.app-header{padding:14px 14px;gap:10px}
+.app-icon{width:44px;height:44px;border-radius:12px}
+.app-icon svg{width:28px;height:28px}
+.app-name{font-size:17px}
+.app-sub{font-size:12px}
+.app-badge{display:none}
+.app-main{padding:16px 12px 40px}
+.app-main .card,.app-main .panel{padding:16px}
+.app-main button{width:100%;margin-bottom:8px}
+}
+</style>
+<style id="inner-icons">
+/* ---- 儀表板內部圖示（inline SVG，離線可用，僅外觀） ---- */
+.ii{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--accent-soft,#eef2ff);color:var(--accent,#334155);margin-right:9px;vertical-align:-9px}
+.ii svg{width:19px;height:19px;display:block}
+.app-main h1 .ii,.app-main h2 .ii{width:34px;height:34px;border-radius:10px;vertical-align:-10px}
+.app-main h1 .ii svg,.app-main h2 .ii svg{width:21px;height:21px}
+.app-main h3 .ii{width:28px;height:28px;vertical-align:-8px}
+.app-main button .ii{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.2);color:#fff;margin-right:7px;vertical-align:-7px}
+.app-main button .ii svg{width:16px;height:16px}
+.app-main label .ii{width:24px;height:24px;border-radius:7px;margin-right:6px;vertical-align:-7px}
+.app-main label .ii svg{width:15px;height:15px}
+.app-main .stat .ii,.app-main .count .ii{width:32px;height:32px;margin:0 0 6px}
+.app-main .info .ii,.app-main .note .ii{width:26px;height:26px;vertical-align:-8px}
+.app-main .info>div{margin:2px 0}
+.app-main .sub .ii{width:26px;height:26px}
+@media (max-width:640px){.ii{width:27px;height:27px}.app-main h1 .ii,.app-main h2 .ii{width:30px;height:30px}}
+</style>
 </head>
 <body>
-<h1>T4 照顧計畫草擬與評鑑指標知識庫</h1>
+<header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 10C20 6 13 5 7 7v30c6-2 13-1 17 3 4-4 11-5 17-3V7c-6-2-13-1-17 3z"/><path d="M24 10v30"/><path d="M12 14c4-1 8-1 9 1M12 20c4-1 8-1 9 1"/></svg></div><div class="app-titles"><div class="app-name">T4 照顧計畫草擬與評鑑指標知識庫</div><div class="app-sub">115 智慧雨林人才培育計畫 · T4</div></div><span class="app-badge">瀏覽器版 · 離線可用</span></header>
+<main class="app-main">
+<h1><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M4 20h16"/></svg></span>T4 照顧計畫草擬與評鑑指標知識庫</h1>
 <p>對應痛點 8（照顧計畫）、痛點 9（評鑑歸檔重組）、痛點 10（定期評估到期）。本頁為瀏覽器版，核心邏輯與 <code>src/evalAdvisor.js</code> 一致，資料直接內嵌於頁面中，不需安裝 Node.js、不需連網，可離線使用。</p>
 <p class="note">⚠️ 所有產出皆為 <strong>DRAFT 草稿</strong>：歸檔建議須由業務負責人／社工確認，照顧計畫草稿須由社工／護理師審閱確認後方可入檔。請勿輸入真實姓名或可識別個資，範例皆使用去識別化代號（如 Case_A01）。</p>
 
-<h2>評鑑指標知識庫</h2>
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M4 20h16"/></svg></span>評鑑指標知識庫</h2>
 <div class="card">
   <table id="kbTable">
     <thead><tr><th>指標</th><th>類別</th><th>標題</th><th>關鍵字</th><th>應備文件</th></tr></thead>
@@ -43,69 +111,70 @@
   </table>
 </div>
 
-<h2>一、文件歸檔分類</h2>
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>一、文件歸檔分類</h2>
 <div class="card">
   <p class="muted">依文件標題與摘要比對指標關鍵字，命中數最高者為建議指標，並給出建議歸檔資料夾。</p>
   <div class="row">
-    <div><label for="docId">文件編號</label><input id="docId" value="DOC_01"></div>
-    <div><label for="docTitle">文件標題</label><input id="docTitle" value="Case_A01 三個月身心社會複評與照顧計畫"></div>
+    <div><label for="docId"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>文件編號</label><input id="docId" value="DOC_01"></div>
+    <div><label for="docTitle"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>文件標題</label><input id="docTitle" value="Case_A01 三個月身心社會複評與照顧計畫"></div>
   </div>
-  <label for="docSummary">摘要</label>
+  <label for="docSummary"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>摘要</label>
   <input id="docSummary" value="包含家庭支持與生活目標">
-  <button id="btnClassify">分類並建議歸檔位置</button>
+  <button id="btnClassify"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>分類並建議歸檔位置</button>
   <div id="classifyOut"></div>
 </div>
 
-<h2>二、評估到期提醒（提前 30 天預警）</h2>
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span>二、評估到期提醒（提前 30 天預警）</h2>
 <div class="card">
   <p class="muted">到期日＝上次評估日＋評估週期（預設 90 天）。先把個案加入清單，再按「檢查到期狀態」。</p>
   <div class="row">
-    <div><label for="caseId">個案編號</label><input id="caseId" value="Case_A01"></div>
-    <div><label for="assessType">評估類型</label><input id="assessType" value="三個月定期複評"></div>
+    <div><label for="caseId"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>個案編號</label><input id="caseId" value="Case_A01"></div>
+    <div><label for="assessType"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M4 20h16"/></svg></span>評估類型</label><input id="assessType" value="三個月定期複評"></div>
   </div>
   <div class="row">
-    <div><label for="lastAssessed">上次評估日</label><input id="lastAssessed" type="date" value="2026-09-18"></div>
-    <div><label for="cycleDays">評估週期（天）</label><input id="cycleDays" type="number" value="90" min="1"></div>
+    <div><label for="lastAssessed"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M4 20h16"/></svg></span>上次評估日</label><input id="lastAssessed" type="date" value="2026-09-18"></div>
+    <div><label for="cycleDays"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M4 20h16"/></svg></span>評估週期（天）</label><input id="cycleDays" type="number" value="90" min="1"></div>
   </div>
   <div class="row">
-    <div><label for="refDate">基準日</label><input id="refDate" type="date" value="2026-12-09"></div>
+    <div><label for="refDate"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>基準日</label><input id="refDate" type="date" value="2026-12-09"></div>
     <div></div>
   </div>
-  <button id="btnAddCase" class="secondary">加入清單</button>
-  <button id="btnLoadDemoCases" class="ghost">載入示範個案</button>
-  <button id="btnCheck">檢查到期狀態</button>
-  <h3>待檢查個案清單</h3>
+  <button id="btnAddCase" class="secondary"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>加入清單</button>
+  <button id="btnLoadDemoCases" class="ghost"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span>載入示範個案</button>
+  <button id="btnCheck"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>檢查到期狀態</button>
+  <h3><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>待檢查個案清單</h3>
   <div id="caseList"><p class="muted">尚未加入個案。</p></div>
   <div id="deadlineOut"></div>
 </div>
 
-<h2>三、照顧計畫草稿（B2 核心指標）</h2>
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M4 20h16"/></svg></span>三、照顧計畫草稿（B2 核心指標）</h2>
 <div class="card">
   <p class="muted">依 ADL 評估分數變化，產出個別化照顧計畫的目標與介入措施草稿。</p>
   <div class="row">
-    <div><label for="planCaseId">個案編號</label><input id="planCaseId" value="Case_A01"></div>
-    <div><label for="focusArea">關注領域</label><input id="focusArea" value="下肢肌力與餐前飲水自主性"></div>
+    <div><label for="planCaseId"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>個案編號</label><input id="planCaseId" value="Case_A01"></div>
+    <div><label for="focusArea"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>關注領域</label><input id="focusArea" value="下肢肌力與餐前飲水自主性"></div>
   </div>
   <div class="row">
-    <div><label for="adlPrev">ADL 分數（前次）</label><input id="adlPrev" type="number" value="65"></div>
-    <div><label for="adlNow">ADL 分數（本次）</label><input id="adlNow" type="number" value="70"></div>
+    <div><label for="adlPrev"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>ADL 分數（前次）</label><input id="adlPrev" type="number" value="65"></div>
+    <div><label for="adlNow"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>ADL 分數（本次）</label><input id="adlNow" type="number" value="70"></div>
   </div>
-  <label for="familyNote">家庭支持說明</label>
+  <label for="familyNote"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg></span>家庭支持說明</label>
   <input id="familyNote" value="家屬每週六固定電話關心並鼓勵參與活動">
-  <button id="btnDraft">產出照顧計畫草稿</button>
+  <button id="btnDraft"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>產出照顧計畫草稿</button>
   <div id="planOut"></div>
 </div>
 
-<h2>四、一鍵執行示範</h2>
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>四、一鍵執行示範</h2>
 <div class="card">
   <p class="muted">以與 <code>scripts/runDemo.js</code> 相同的範例資料執行三項功能，結果與 <code>data/exports/2026-12-09_T4評鑑歸檔與到期提醒報告.json</code> 一致。</p>
-  <button id="btnDemo">執行示範資料</button>
-  <button id="btnDownload" class="secondary" disabled>下載 JSON 報告</button>
+  <button id="btnDemo"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>執行示範資料</button>
+  <button id="btnDownload" class="secondary" disabled><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>下載 JSON 報告</button>
   <div id="demoOut"></div>
 </div>
 
-<p class="muted">技術：純 HTML + CSS + JavaScript，零相依套件、無外部資源。Node.js 版請見 README.md，執行 <code>node scripts/runDemo.js</code>。</p>
+<p class="muted"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></span>技術：純 HTML + CSS + JavaScript，零相依套件、無外部資源。Node.js 版請見 README.md，執行 <code>node scripts/runDemo.js</code>。</p>
 
+</main>
 <script>
 'use strict';
 /* ===== 內嵌資料：data/eval_indicators.json（與原始檔案內容一致）===== */

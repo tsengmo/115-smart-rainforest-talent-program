@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T7 智慧秤重杯墊：飲水量自動紀錄</title>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <style>
+    body { font-family: sans-serif; background: #f4f6f9; display: flex; justify-content: center; padding: 24px; }
+    .card { background: white; padding: 24px 28px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 520px; max-width: 94vw; }
+    h2 { margin: 0 0 4px 0; }
+    .sub { color: #888; font-size: 14px; }
+    .badge { padding: 12px; border-radius: 12px; font-size: 20px; font-weight: bold; margin: 16px 0; text-align: center; }
+    .waiting { background: #fff3cd; color: #856404; }
+    .normal { background: #d4edda; color: #155724; }
+    .demo { background: #dbeafe; color: #1e40af; }
+    .info { color: #444; font-size: 16px; line-height: 2.0; text-align: left; background: #f8f9fa; padding: 15px 18px; border-radius: 12px; }
+    .bar { background: #e2e8f0; border-radius: 8px; height: 18px; overflow: hidden; margin-top: 6px; }
+    .bar > div { background: #2b6cb0; height: 100%; width: 0%; }
+    .note { background: #fff8e1; border-left: 4px solid #d69e2e; padding: 10px 14px; margin: 14px 0; font-size: 14px; line-height: 1.7; }
+    .sim { background: #ebf4ff; border-left: 4px solid #2b6cb0; padding: 10px 14px; margin: 14px 0; font-size: 14px; line-height: 1.7; }
+    button { background: #2b6cb0; color: #fff; border: none; padding: 8px 14px; font-size: 14px; cursor: pointer; border-radius: 4px; margin: 4px 4px 4px 0; }
+    button:hover { background: #2c5282; }
+    button.warn { background: #c53030; }
+    #eventLog { font-family: monospace; font-size: 13px; max-height: 180px; overflow-y: auto; background: #1a202c; color: #a0aec0; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+    input { padding: 6px; font-size: 14px; width: 90px; }
+  </style>
+
+<style id="app-design-system">
+/* ---- 115 智慧雨林 · 共用設計系統（僅外觀覆寫，不動原有功能/CSS/JS） ---- */
+:root{--accent:#06B6D4;--accent-dark:#155E75;--accent-soft:#CFFAFE;
+--radius:14px;--shadow:0 2px 10px rgba(15,23,42,.07)}
+*{box-sizing:border-box}
+body{margin:0!important;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif!important;background:#f2f4f7!important;color:#1f2937;line-height:1.65;display:block!important;padding:0!important}
+.app-header{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 12px rgba(15,23,42,.18)}
+.app-icon{width:54px;height:54px;flex:none;border-radius:15px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.app-icon svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.app-titles{min-width:0}
+.app-name{font-size:20px;font-weight:700;line-height:1.35}
+.app-sub{font-size:13px;opacity:.92;margin-top:2px}
+.app-badge{margin-left:auto;flex:none;font-size:12px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.app-main{max-width:960px;margin:0 auto;padding:22px 16px 48px}
+.app-main .card,.app-main .panel{width:auto;max-width:100%;background:#fff;border:1px solid #e5e7eb;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:0 0 16px}
+.app-main h1{font-size:22px;line-height:1.4;margin:4px 0 12px;color:#111827}
+.app-main h2{font-size:18px;line-height:1.4;margin:20px 0 10px;padding-left:10px;border-left:4px solid var(--accent);color:#111827}
+.app-main h2:first-child{margin-top:0}
+.app-main h3{font-size:16px;margin:16px 0 8px;color:#111827}
+.app-main p{margin:0 0 12px}
+.app-main button,.app-main input[type=button],.app-main input[type=submit]{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 1px 4px rgba(15,23,42,.18);transition:background .15s,transform .1s}
+.app-main button:hover,.app-main input[type=button]:hover,.app-main input[type=submit]:hover{background:var(--accent-dark)}
+.app-main button:active{transform:scale(.98)}
+.app-main input[type=text],.app-main input[type=number],.app-main input[type=date],.app-main input[type=time],.app-main input[type=file],.app-main select,.app-main textarea{font:inherit;font-size:15px;color:#1f2937;background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:9px 12px;max-width:100%}
+.app-main textarea,.app-main select{width:100%}
+.app-main input:focus,.app-main select:focus,.app-main textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.app-main label{font-weight:600;font-size:14px;color:#374151}
+.app-main table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.app-main th{background:var(--accent-soft);color:#111827;text-align:left;padding:8px 10px;border-bottom:2px solid var(--accent)}
+.app-main td{padding:8px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.app-main pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px;overflow:auto;font-size:13px;line-height:1.55}
+.app-main code{background:#f1f5f9;border-radius:6px;padding:1px 6px;font-size:.9em}
+.app-main pre code{background:none;padding:0}
+.app-main .note,.app-main .warn,.app-main .disclaimer,.app-main .notice,.app-main .info{border-left:4px solid var(--accent);border-radius:10px}
+.app-main img,.app-main canvas{max-width:100%;height:auto}
+.app-main .container{max-width:100%}
+@media (max-width:640px){
+.app-header{padding:14px 14px;gap:10px}
+.app-icon{width:44px;height:44px;border-radius:12px}
+.app-icon svg{width:28px;height:28px}
+.app-name{font-size:17px}
+.app-sub{font-size:12px}
+.app-badge{display:none}
+.app-main{padding:16px 12px 40px}
+.app-main .card,.app-main .panel{padding:16px}
+.app-main button{width:100%;margin-bottom:8px}
+}
+</style>
+<style id="inner-icons">
+/* ---- 儀表板內部圖示（inline SVG，離線可用，僅外觀） ---- */
+.ii{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--accent-soft,#eef2ff);color:var(--accent,#334155);margin-right:9px;vertical-align:-9px}
+.ii svg{width:19px;height:19px;display:block}
+.app-main h1 .ii,.app-main h2 .ii{width:34px;height:34px;border-radius:10px;vertical-align:-10px}
+.app-main h1 .ii svg,.app-main h2 .ii svg{width:21px;height:21px}
+.app-main h3 .ii{width:28px;height:28px;vertical-align:-8px}
+.app-main button .ii{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.2);color:#fff;margin-right:7px;vertical-align:-7px}
+.app-main button .ii svg{width:16px;height:16px}
+.app-main label .ii{width:24px;height:24px;border-radius:7px;margin-right:6px;vertical-align:-7px}
+.app-main label .ii svg{width:15px;height:15px}
+.app-main .stat .ii,.app-main .count .ii{width:32px;height:32px;margin:0 0 6px}
+.app-main .info .ii,.app-main .note .ii{width:26px;height:26px;vertical-align:-8px}
+.app-main .info>div{margin:2px 0}
+.app-main .sub .ii{width:26px;height:26px}
+@media (max-width:640px){.ii{width:27px;height:27px}.app-main h1 .ii,.app-main h2 .ii{width:30px;height:30px}}
+</style>
+</head>
+<body>
+<header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 14h22l-2.5 20a4 4 0 0 1-4 3.5h-9A4 4 0 0 1 15.5 34z"/><path d="M35 17h3a5 5 0 0 1 0 10h-3.5"/><path d="M18 8c0-2 2-2 2-4M25 8c0-2 2-2 2-4"/></svg></div><div class="app-titles"><div class="app-name">T7 智慧秤重杯墊：飲水量自動紀錄</div><div class="app-sub">115 智慧雨林人才培育計畫 · T7</div></div><span class="app-badge">MQTT 即時儀表板</span></header>
+<main class="app-main">
+  <div class="card">
+    <h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1.5 18h-9z"/><path d="M6.8 9h10.4M9 14c1.5 1 4.5 1 6 0"/></svg></span>T7 智慧秤重杯墊</h2>
+    <p class="sub"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1.5 18h-9z"/><path d="M6.8 9h10.4M9 14c1.5 1 4.5 1 6 0"/></svg></span>飲水量自動紀錄｜裝置：cup01｜ESP32 + HX711 + OLED</p>
+    <div id="statusBox" class="badge waiting">連線中...</div>
+    <div class="info">
+      <div><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1.5 18h-9z"/><path d="M6.8 9h10.4M9 14c1.5 1 4.5 1 6 0"/></svg></span>當日累計飲水量：<strong id="drinkMl">--</strong> ml</div>
+      <div><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span>今日目標：<input id="targetMl" type="number" value="1500" min="100" step="100"> ml
+        <div class="bar"><div id="progressBar"></div></div>
+        <span id="progressText">--</span>
+      </div>
+      <div><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1.5 18h-9z"/><path d="M6.8 9h10.4M9 14c1.5 1 4.5 1 6 0"/></svg></span>杯子在墊上／目前重量：<strong>--</strong>（韌體未上傳即時重量，僅上傳累計飲水量）</div>
+      <div><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>最後更新時間：<span id="lastTime">--</span></div>
+    </div>
+
+    <div class="note">
+      <span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg></span><strong>資料來源（以韌體 <code>T7/T7.ino</code> 為準）：</strong><br>
+      MQTT Topic：<code>t7/drink/cup01</code>，每 10 秒上傳一次，Payload：<code>{"ml": &lt;當日累計毫升&gt;}</code>。
+      杯子放回杯墊時比上次輕 5 g 以上，差值累加入飲水量（1 g 水 ≈ 1 ml）；重量 &gt; 50 g 視為杯子在墊上。<br>
+      <strong>注意：</strong>韌體預設 MQTT Broker 是區網 <code>192.168.0.100:1883</code>。要讓資料出現在本頁，須把 <code>T7.ino</code> 的 <code>MQTT_IP</code> 改為 <code>broker.emqx.io</code> 後重新上傳韌體，否則本頁只會顯示「等待感測器訊號」。
+      遠端歸零指令 Topic：<code>t7/cmd/cup01</code>，訊息 <code>reset</code>。
+    </div>
+
+    <div class="sim">
+      <span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="2"/><path d="M7.5 8.5a6.5 6.5 0 0 1 9 0M4.8 5.8a10.5 10.5 0 0 1 14.4 0M12 15v6M8 21h8"/></svg></span><strong>模擬演示（非真實感測資料）：</strong><br>
+      <button onclick="simDrink(100)"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1.5 18h-9z"/><path d="M6.8 9h10.4M9 14c1.5 1 4.5 1 6 0"/></svg></span>模擬喝水 100 ml</button>
+      <button onclick="simDrink(250)"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1.5 18h-9z"/><path d="M6.8 9h10.4M9 14c1.5 1 4.5 1 6 0"/></svg></span>模擬喝水 250 ml</button>
+      <button class="warn" onclick="sendReset()"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></span>發送歸零指令 reset</button>
+      <div>模擬只在本頁顯示，不會改變裝置上的累計值；收到真實 MQTT 訊息後自動切回真實資料。</div>
+    </div>
+
+    <h3><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>訊息紀錄</h3>
+    <div id="eventLog">（尚無訊息）</div>
+    <p style="font-size:12px; color:#999;">本系統只做飲水量紀錄，不做醫療判斷。加水、打翻、換杯等例外情形需另行處理。</p>
+  </div>
+
+  </main>
+<script>
+    const TOPIC = "t7/drink/cup01";
+    const CMD_TOPIC = "t7/cmd/cup01";
+    const client = mqtt.connect("wss://broker.emqx.io:8084/mqtt");
+    let lastMl = null;
+    let demoMode = false;
+
+    function log(msg, tag) {
+      const el = document.getElementById("eventLog");
+      if (el.innerText === "（尚無訊息）") el.innerText = "";
+      el.innerText = "[" + new Date().toLocaleTimeString() + "] [" + tag + "] " + msg + "\n" + el.innerText;
+    }
+    function render(ml) {
+      document.getElementById("drinkMl").innerText = ml;
+      const target = parseInt(document.getElementById("targetMl").value, 10) || 1500;
+      const pct = Math.min(100, Math.round(ml / target * 100));
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("progressText").innerText = "已達今日目標 " + pct + "%（" + ml + " / " + target + " ml）";
+      document.getElementById("lastTime").innerText = new Date().toLocaleTimeString();
+    }
+    function setStatus(text, cls) {
+      const box = document.getElementById("statusBox");
+      box.className = "badge " + cls;
+      box.innerText = text;
+    }
+
+    client.on("connect", () => {
+      client.subscribe(TOPIC);
+      setStatus("已連線，等待感測器訊號...", "waiting");
+      log("已連線至 wss://broker.emqx.io:8084/mqtt，訂閱 " + TOPIC, "系統");
+    });
+    client.on("message", (topic, message) => {
+      try {
+        const data = JSON.parse(message.toString());
+        if (data.ml === undefined) { log("收到無法解析的訊息：" + message.toString(), "MQTT"); return; }
+        demoMode = false;
+        lastMl = data.ml;
+        render(data.ml);
+        setStatus(data.ml > 0 ? "飲水紀錄更新中" : "杯墊待機中", "normal");
+        log("t7/drink/cup01 " + message.toString(), "MQTT");
+      } catch (e) {
+        log("收到非 JSON 訊息：" + message.toString(), "MQTT");
+      }
+    });
+    client.on("error", () => setStatus("MQTT 連線失敗，請檢查網路", "waiting"));
+
+    function simDrink(ml) {
+      const base = lastMl === null ? 0 : lastMl;
+      const val = base + ml;
+      demoMode = true;
+      render(val);
+      setStatus("模擬演示中（非真實資料）", "demo");
+      log("模擬喝水 +" + ml + " ml，顯示累計 " + val + " ml", "模擬");
+    }
+    function sendReset() {
+      if (!confirm("確定要發送 reset 歸零指令到 " + CMD_TOPIC + " 嗎？裝置上的當日累計飲水量將歸零。")) return;
+      client.publish(CMD_TOPIC, "reset");
+      log("已發送 reset 到 " + CMD_TOPIC, "指令");
+    }
+    document.getElementById("targetMl").addEventListener("change", () => { if (lastMl !== null) render(lastMl); });
+  </script>
+</body>
+</html>
