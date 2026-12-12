@@ -316,10 +316,10 @@ function route(){
   if (it){
     if (currentSlug !== it.slug){
       currentSlug = it.slug;
-      loadFrame("modules/" + it.slug + ".html?v=20261212-6");
+      loadFrame("modules/" + it.slug + ".html?v=20261212-7");
     }
     viewerTitle.textContent = it.code + "・" + it.name;
-    standalone.href = "modules/" + it.slug + ".html?v=20261212-6";
+    standalone.href = "modules/" + it.slug + ".html?v=20261212-7";
     document.title = it.code + " " + it.name + "｜115 智慧雨林工具集";
     homeEl.style.display = "none";
     viewerEl.classList.add("on");
