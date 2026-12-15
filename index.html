@@ -200,12 +200,12 @@ var ITEMS = [
   {slug:"t8-one-click-event-recorder", code:"T8", group:"topic", cats:["sensor"], name:"一鍵事件紀錄器", desc:"旋鈕選事件代碼、一鍵紀錄，ESP32 + MQTT 上傳。", tags:["ESP32","事件紀錄","MQTT"]},
   {slug:"t9-rfid-attendance-fall-alert", code:"T9", group:"topic", cats:["sensor"], name:"刷卡出勤與上下車防跌提醒", desc:"RC522 RFID 刷卡出勤，FSR 踏階墊做上下車防跌提醒。", tags:["RFID","防跌","MQTT"]},
   {slug:"t10-posture-reminder", code:"T10", group:"topic", cats:["sensor"], name:"彎腰姿勢提醒", desc:"MPU6050 偵測彎腰角度，持續過久即震動提醒照服員。", tags:["姿勢","MPU6050","MQTT"]},
-  {slug:"t11-step-rehab-game", code:"T11", group:"topic", cats:["sensor","rehab"], name:"踏階復健遊戲（Muscle Training Game）", desc:"四肢力感測爬階遊戲，Light/Medium/Heavy 模式，Demo pads 可試玩；附 FSR 踏階計數儀表板。", tags:["復健","遊戲","MQTT"]},
+  {slug:"t11-step-rehab-game", code:"T11", group:"topic", cats:["sensor","rehab"], name:"踏階復健遊戲（Muscle Training Game）", desc:"四肢力感測爬階遊戲，Light/Medium/Heavy 模式，Demo pads 可試玩；遊戲內整合 FSR 踏階計數面板（次數／反應間隔／節奏）。", tags:["復健","遊戲","MQTT"]},
   {slug:"t12-community-elderly-non-video-activity-sensing", code:"T12", group:"topic", cats:["sensor"], name:"社區獨居長輩非影像活動感測", desc:"HC-SR501 PIR 非影像活動感測，長時間無活動即警示，含電池偵測。", tags:["PIR","獨居關懷","MQTT"]},
   {slug:"t13-measurement-dashboard-report", code:"T13", group:"topic", cats:["record"], name:"量測完成看板與統計白話報告", desc:"量測完成看板，把統計結果翻成看得懂的白話成效報告。", tags:["量測","報告"]},
   {slug:"group-a-care-record-handover", code:"A組", group:"group", cats:["record"], name:"T1＋T5 照顧紀錄與交班助理", desc:"照顧紀錄與 SBAR 交班整合，含伺服器、LINE／Discord 與 xlsx 匯出。", tags:["整合","交班"]},
   {slug:"group-b-drinking-toileting-tracker", code:"B組", group:"group", cats:["sensor","record"], name:"T7＋T8 飲水與如廁一鍵紀錄", desc:"飲水量自動紀錄加上如廁一鍵事件，彙整成照顧儀表板。", tags:["整合","飲水","MQTT"]},
-  {slug:"group-c-step-rehab-report", code:"C組", group:"group", cats:["sensor","rehab"], name:"T11＋T13 踏階遊戲與成效報告", desc:"踏階復健遊戲加上四通道 HX711 復健主機與成效報告。", tags:["整合","復健","MQTT"]},
+  {slug:"group-c-step-rehab-report", code:"C組", group:"group", cats:["sensor","rehab"], name:"T11＋T13 踏階遊戲與成效報告", desc:"踏階復健遊戲＋踏階計數面板，加上四通道 HX711 復健主機與 T13 成效報告。", tags:["整合","復健","MQTT"]},
   {slug:"group-d-eval-knowledge-lesson", code:"D組", group:"group", cats:["record","rehab"], name:"T4＋T2 評鑑知識庫與活動教案", desc:"評鑑指標知識庫串接活動教案生成，一條龍產出。", tags:["整合","評鑑","教案"]},
   {slug:"group-e-community-activity-sensing", code:"E組", group:"group", cats:["sensor"], name:"T12 社區獨居活動感測（PIR 版）", desc:"社區獨居與偽獨居長輩關懷儀表板，PIR 非影像感測。", tags:["整合","PIR","MQTT"]}
 ];
