@@ -11,8 +11,8 @@
 | 版本 | 連結 | 說明 |
 | --- | --- | --- |
 | 網頁版 | https://tsengmo.github.io/115-smart-rainforest-talent-program/ | 瀏覽器直接開，免安裝 |
-| Android APK | [115-smart-rainforest-toolkit-1.0.0-android.apk](https://github.com/tsengmo/115-smart-rainforest-talent-program/blob/main/115-smart-rainforest-toolkit-1.0.0-android.apk) | 下載後安裝；debug 簽名，安裝時需允許「未知來源」 |
-| Windows EXE | [Release v1.0.0](https://github.com/tsengmo/115-smart-rainforest-talent-program/releases/tag/v1.0.0) | portable 免安裝，雙擊即開；未簽名，SmartScreen 跳出時選「更多資訊 → 仍要執行」 |
+| Android APK | [115-smart-rainforest-toolkit-1.1.0-android.apk](https://github.com/tsengmo/115-smart-rainforest-talent-program/blob/main/115-smart-rainforest-toolkit-1.1.0-android.apk) | 下載後安裝；debug 簽名，安裝時需允許「未知來源」 |
+| Windows EXE | [Release v1.1.0](https://github.com/tsengmo/115-smart-rainforest-talent-program/releases/tag/v1.1.0) | portable 免安裝，雙擊即開；未簽名，SmartScreen 跳出時選「更多資訊 → 仍要執行」 |
 
 工具集檔案就在本 repo 根目錄：`index.html`（工具集首頁）、`modules/`（18 個項目頁面）、`assets/icons/`（各項目圖示）。
 
@@ -26,7 +26,7 @@
 index.html                  ← 115 智慧雨林工具集首頁（GitHub Pages 入口）
 modules/                    ← 工具集內的 18 個項目頁面
 assets/icons/               ← 工具集與各項目圖示
-115-smart-rainforest-toolkit-1.0.0-android.apk  ← 工具集 Android 版
+115-smart-rainforest-toolkit-1.1.0-android.apk  ← 工具集 Android 版
 115智慧雨林人才培育計畫/
 └── 技術痛點方案/
     ├── T1一次輸入多處輸出照顧紀錄助理/
