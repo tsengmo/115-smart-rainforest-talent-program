@@ -67,7 +67,7 @@ assets/icons/               ← 工具集與各項目圖示
 | T8 一鍵事件紀錄器 | 旋鈕選事件代碼，一鍵紀錄，ESP32 + MQTT | [t8-one-click-event-recorder](https://github.com/tsengmo/t8-one-click-event-recorder) |
 | T9 刷卡出勤與上下車防跌提醒 | RC522 RFID 刷卡出勤，FSR 踏階墊上下車防跌提醒 | [t9-rfid-attendance-fall-alert](https://github.com/tsengmo/t9-rfid-attendance-fall-alert) |
 | T10 彎腰姿勢提醒 | MPU6050 彎腰超過 45° 持續 5 秒震動提醒 | [t10-posture-reminder](https://github.com/tsengmo/t10-posture-reminder) |
-| T11 踏階復健遊戲 | Muscle Training Game 四肢力感測爬階遊戲（[線上遊玩](https://tsengmo.github.io/t11-step-rehab-game/)）＋ FSR 踏階計數儀表板（[dashboard](https://tsengmo.github.io/t11-step-rehab-game/dashboard.html)） | [t11-step-rehab-game](https://github.com/tsengmo/t11-step-rehab-game) |
+| T11 踏階復健遊戲 | Muscle Training Game 四肢力感測爬階遊戲（[線上遊玩](https://tsengmo.github.io/t11-step-rehab-game/)）＋ HX711 踏階計數儀表板（[dashboard](https://tsengmo.github.io/t11-step-rehab-game/dashboard.html)） | [t11-step-rehab-game](https://github.com/tsengmo/t11-step-rehab-game) |
 | T12 社區獨居長輩非影像活動感測 | PIR 非影像活動感測，長時間無活動警示（已驗證可運作） | [t12-community-elderly-non-video-activity-sensing](https://github.com/tsengmo/t12-community-elderly-non-video-activity-sensing) |
 | T13 量測完成看板與統計白話報告 | 量測完成看板與統計白話報告 | [t13-measurement-dashboard-report](https://github.com/tsengmo/t13-measurement-dashboard-report) |
 
