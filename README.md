@@ -11,10 +11,10 @@
 | 版本 | 連結 | 說明 |
 | --- | --- | --- |
 | 網頁版 | https://tsengmo.github.io/115-smart-rainforest-talent-program/ | 瀏覽器直接開，免安裝 |
-| Android APK | [115-smart-rainforest-toolkit-1.2.0-android.apk](https://github.com/tsengmo/115-smart-rainforest-talent-program/blob/main/115-smart-rainforest-toolkit-1.2.0-android.apk) | 下載後安裝；debug 簽名，安裝時需允許「未知來源」 |
-| Windows EXE | [Release v1.2.0](https://github.com/tsengmo/115-smart-rainforest-talent-program/releases/tag/v1.2.0) | portable 免安裝，雙擊即開；未簽名，SmartScreen 跳出時選「更多資訊 → 仍要執行」 |
+| Android APK | [115-smart-rainforest-toolkit-1.2.1-android.apk](https://github.com/tsengmo/115-smart-rainforest-talent-program/blob/main/115-smart-rainforest-toolkit-1.2.1-android.apk) | 下載後安裝；debug 簽名，安裝時需允許「未知來源」 |
+| Windows EXE | [Release v1.2.1](https://github.com/tsengmo/115-smart-rainforest-talent-program/releases/tag/v1.2.1) | portable 免安裝，雙擊即開；未簽名，SmartScreen 跳出時選「更多資訊 → 仍要執行」 |
 
-工具集檔案就在本 repo 根目錄：`index.html`（工具集首頁）、`modules/`（18 個項目頁面）、`assets/icons/`（各項目圖示）。v1.2.0 起 T11 模組與遊戲內整合踏階計數面板（`modules/step-counter.js`，總次數／反應間隔／換算節奏／模擬演示），APK/EXE 離線可玩。
+工具集檔案就在本 repo 根目錄：`index.html`（工具集首頁）、`modules/`（18 個項目頁面）、`assets/icons/`（各項目圖示）。v1.2.1 起 T11 模組與遊戲內整合踏階計數面板（`modules/step-counter.js`，總次數／反應間隔／換算節奏／模擬演示），APK/EXE 離線可玩。
 
 - **離線可用**：首頁、18 個模組與圖示都打包在本機，APK／EXE 不連網也能開啟全部項目；純軟體題目（T1–T6、T13、A、D 組）可完全離線使用。
 - **MQTT 即時資料需網路**：感測題目（T7–T12、B、C、E 組）的儀表板透過公開 MQTT broker（`broker.emqx.io`）接收 ESP32 上傳的即時數據，ESP32 與瀏覽器／手機／電腦都需連上網路；未連線時儀表板會顯示等待狀態，各頁面也附有模擬模式可先看介面。
@@ -26,7 +26,7 @@
 index.html                  ← 115 智慧雨林工具集首頁（GitHub Pages 入口）
 modules/                    ← 工具集內的 18 個項目頁面
 assets/icons/               ← 工具集與各項目圖示
-115-smart-rainforest-toolkit-1.2.0-android.apk  ← 工具集 Android 版
+115-smart-rainforest-toolkit-1.2.1-android.apk  ← 工具集 Android 版
 115智慧雨林人才培育計畫/
 └── 技術痛點方案/
     ├── T1一次輸入多處輸出照顧紀錄助理/
