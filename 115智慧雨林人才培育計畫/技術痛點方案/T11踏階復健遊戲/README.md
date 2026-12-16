@@ -49,8 +49,8 @@
 上傳前先開啟 `T11踏階復健遊戲.ino`，修改檔案上方「必改設定」區：
 
 ```cpp
-const char* WIFI_SSID = "WiFi名稱";   // 改為實際 Wi-Fi 名稱（僅支援 2.4 GHz）
-const char* WIFI_PASS = "***";        // 改為實際 Wi-Fi 密碼
+const char* WIFI_SSID = "YOUR_WIFI_SSID";   // 改為實際 Wi-Fi 名稱（僅支援 2.4 GHz）
+const char* WIFI_PASS = "YOUR_WIFI_PASSWORD";        // 改為實際 Wi-Fi 密碼
 const char* MQTT_IP   = "192.168.0.100"; // 改為實際 MQTT Broker IP
 const int   TH_L = 2000;   // 左踏板壓力閾值（0~4095，開機空載 10 秒後調整）
 const int   TH_R = 2000;   // 右踏板壓力閾值
