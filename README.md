@@ -88,3 +88,7 @@ assets/icons/               ← 工具集與各項目圖示
 - **E 組警示門檻**：目前韌體的無活動警示門檻是 30 秒（測試值），正式部署請改回 4 小時。
 - **純軟體題目**：T1–T6、T13 與 A–E 組的網頁版（`index.html`）可直接用瀏覽器開啟使用，不需安裝 Node.js；原始 Node.js 程式保留在各資料夾內。A 組的伺服器／LINE／Discord／Gemini／xlsx 匯出功能僅能在伺服器版使用，不包含在網頁版。
 - **機密檢查**：全部內容已掃描過，無真實帳號密碼或 API 金鑰，Wi-Fi 設定與金鑰皆為佔位符或以環境變數讀取，可公開存放。
+
+## 展示與下載
+
+- 下載最新版（APK／EXE）：https://github.com/tsengmo/115-smart-rainforest-talent-program/releases/latest
